@@ -5,43 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raio-X dos reforços Grenal 2016–2026</title>
 <meta name="description" content="Todas as chegadas de Grêmio e Inter de 2016 a 2026: nacionalidade, janela, dinheiro investido, faixa etária, origem, diretor executivo e retorno técnico.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#257de0;
-    --red:#ec4647;
-    --violet:#6a4ce2;
-    --gray:#9c9c9c;
-    --surface:#ffffff;
-    --page:#f6f7f9;
-    --ink:#191919;
-    --ink2:#666666;
-    --grid:#e7e7e7;
-    --baseline:#c2c2c2;
-    --border:rgba(11,11,11,.10);
-    --good:#0aac23;
+    --bg:#F7F5F0;
+    --ink:#1E1E1E;
+    --ink2:#6B6B6B;
+    --card:#EDEAE3;
+    --radius:10px;
+    --gremio:#0D80BF;
+    --inter:#D7141A;
+    --gold:#C9A227;
+    --green:#2E8B57;
+    --border:rgba(30,30,30,.14);
+    --grid:rgba(30,30,30,.07);
+    --baseline:rgba(30,30,30,.22);
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
   body{
-    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
-    background:var(--page);
+    font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
     color:var(--ink);
     line-height:1.45;
   }
-  a{color:var(--blue);}
-  h1,h2,h3{line-height:1.25;margin:0 0 .3em;}
+  a{color:var(--gold);}
+  h1,h2,h3{
+    font-family:"Archivo",sans-serif;font-weight:700;
+    line-height:1.25;margin:0 0 .3em;color:var(--ink);
+  }
   .tabular{font-variant-numeric:tabular-nums;}
 
   header.top{
-    background:var(--surface);
-    border-bottom:1px solid var(--border);
-    padding:18px 20px;
+    background:var(--bg);
+    padding:16px 20px;
   }
-  header.top .wrap{max-width:1180px;margin:0 auto;}
-  header.top h1{font-size:22px;}
-  header.top p{margin:2px 0 0;color:var(--ink2);font-size:14px;}
-  header.top .byline{margin-top:8px;font-size:13px;color:var(--ink2);}
-  header.top .byline a{color:var(--ink2);text-decoration:underline;}
+  header.top .wrap{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:14px;}
+  .marca{
+    flex:none;width:42px;height:42px;border-radius:8px;background:var(--ink);
+    color:#fff;display:flex;align-items:center;justify-content:center;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:15px;letter-spacing:.01em;
+  }
+  .cabecalho-texto{flex:1;min-width:0;}
+  header.top h1{font-size:16px;font-weight:700;margin:0;}
+  header.top p{margin:2px 0 0;color:var(--ink2);font-size:13px;}
+  .icones-sociais{flex:none;display:flex;gap:14px;}
+  .icones-sociais a{color:var(--ink);display:flex;transition:color .15s;}
+  .icones-sociais a:hover{color:var(--gold);}
+
+  .hero{background:var(--bg);}
+  .hero-wrap{max-width:1180px;margin:0 auto;padding:22px 20px 6px;}
+  .manchete{
+    font-family:"Archivo",sans-serif;font-weight:800;font-stretch:85%;letter-spacing:-.01em;
+    font-size:clamp(24px,4vw,36px);line-height:1.18;margin:0 0 10px;color:var(--ink);
+  }
+  .conclusao{
+    font-family:"Inter",sans-serif;font-size:16px;line-height:1.6;color:var(--ink);
+    max-width:760px;margin:0;font-weight:400;
+  }
+  .conclusao strong{font-weight:700;}
 
   .layout{
     max-width:1180px;margin:0 auto;
@@ -60,9 +85,10 @@
     width:100%;
     margin-bottom:10px;
     padding:10px 14px;
-    border-radius:10px;
-    border:1px solid var(--border);
-    background:var(--surface);
+    border-radius:var(--radius);
+    border:none;
+    background:var(--card);
+    font-family:"Inter",sans-serif;
     font-weight:600;
     font-size:14px;
     color:var(--ink);
@@ -75,9 +101,9 @@
 
   #filtrosPanel{
     position:sticky; top:16px;
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:14px;
+    background:var(--card);
+    border:none;
+    border-radius:var(--radius);
     padding:14px;
     max-height:calc(100vh - 32px);
     overflow:auto;
@@ -89,21 +115,22 @@
     padding:8px 10px;
     border-radius:8px;
     border:1px solid var(--border);
-    background:var(--page);
+    background:var(--bg);
+    font-family:"Inter",sans-serif;
     font-size:13px;
     font-weight:600;
     cursor:pointer;
     color:var(--ink);
   }
-  .filtro-clear:hover{background:#eceff3;}
+  .filtro-clear:hover{background:#fff;}
 
   fieldset.filtro-simples{border:none;margin:0 0 14px;padding:0;}
   fieldset.filtro-simples legend{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;padding:0;}
   .check-row{display:flex;align-items:center;gap:7px;font-size:13.5px;padding:3px 0;cursor:pointer;}
-  .check-row input{accent-color:var(--blue);width:15px;height:15px;flex:none;}
+  .check-row input{accent-color:var(--gold);width:15px;height:15px;flex:none;}
   .seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
-  .seg button{flex:1;border:none;background:var(--surface);padding:6px 4px;font-size:12.5px;cursor:pointer;color:var(--ink2);}
-  .seg button.ativo{background:var(--blue);color:#fff;font-weight:600;}
+  .seg button{flex:1;border:none;background:var(--bg);padding:6px 4px;font-family:"Inter",sans-serif;font-size:12.5px;cursor:pointer;color:var(--ink2);}
+  .seg button.ativo{background:var(--ink);color:#fff;font-weight:600;}
   .seg button+button{border-left:1px solid var(--border);}
 
   .temporada-range{display:flex;align-items:center;gap:6px;}
@@ -118,7 +145,7 @@
   details.filtro-grupo summary::-webkit-details-marker{display:none;}
   details.filtro-grupo summary::after{content:"▾";font-size:11px;color:var(--ink2);transition:transform .15s;}
   details.filtro-grupo[open] summary::after{transform:rotate(180deg);}
-  .filtro-contagem{font-weight:600;color:var(--blue);text-transform:none;letter-spacing:0;}
+  .filtro-contagem{font-weight:600;color:var(--gold);text-transform:none;letter-spacing:0;}
   .filtro-corpo{margin-top:6px;max-height:220px;overflow:auto;padding-right:4px;}
   .filtro-busca{width:100%;padding:6px 8px;border-radius:7px;border:1px solid var(--border);font-size:12.5px;margin-bottom:6px;}
   .filtro-subgrupo{font-size:11px;font-weight:700;color:var(--ink2);margin:8px 0 2px;}
@@ -127,71 +154,66 @@
 
   main{min-width:0;}
 
-  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px;}
-  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
-  .kpi .valor{font-size:24px;font-weight:700;}
-  .kpi .rotulo{font-size:12px;color:var(--ink2);margin-top:2px;}
-  .kpi .extra{font-size:11.5px;color:var(--blue);font-weight:600;}
-
-  .frase-diretor{
-    background:linear-gradient(135deg,#eef5ff,#fff);
-    border:1px solid var(--border);
-    border-radius:12px;
-    padding:12px 16px;
-    font-size:14.5px;
-    margin-bottom:18px;
-  }
-  .frase-diretor strong{color:var(--blue);}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:18px;}
+  .kpi{background:var(--card);border:none;border-radius:var(--radius);padding:14px 16px;min-width:0;}
+  .kpi .valor{font-family:"Archivo",sans-serif;font-size:26px;font-weight:800;}
+  .kpi .rotulo{font-family:"Inter",sans-serif;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin-top:4px;}
+  .kpi .extra{font-family:"Inter",sans-serif;font-size:12px;font-weight:600;color:var(--ink2);margin-top:2px;}
 
   .cartao{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:14px;
-    padding:16px;
-    margin-bottom:18px;
+    background:var(--card);
+    border:none;
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:20px;
+    min-width:0;
   }
-  .cartao-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;}
-  .cartao-topo h3{font-size:15px;}
-  .cartao-topo select{padding:6px 8px;border-radius:7px;border:1px solid var(--border);font-size:13px;}
+  .grid2{min-width:0;}
+  .cartao-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-start;justify-content:space-between;margin-bottom:12px;min-width:0;}
+  .titulo-grafico{font-size:16px;margin-bottom:3px;}
+  .legenda-grafico{font-family:"Inter",sans-serif;font-size:12.5px;color:var(--ink2);margin:0;}
+  .cartao-topo .controles{display:flex;gap:8px;align-items:center;flex:none;}
+  .cartao-topo select{padding:6px 8px;border-radius:7px;border:1px solid var(--border);background:var(--bg);font-family:"Inter",sans-serif;font-size:13px;color:var(--ink);}
   .baixar-btn{
-    border:1px solid var(--border);background:var(--page);border-radius:7px;
-    padding:6px 10px;font-size:12.5px;cursor:pointer;color:var(--ink);white-space:nowrap;
+    border:1px solid var(--border);background:var(--bg);border-radius:7px;
+    padding:6px 10px;font-family:"Inter",sans-serif;font-size:12.5px;cursor:pointer;color:var(--ink);white-space:nowrap;
     display:inline-flex;align-items:center;gap:5px;
   }
-  .baixar-btn:hover{background:#eceff3;}
+  .baixar-btn:hover{background:#fff;}
 
-  canvas.grafico{width:100%;display:block;touch-action:pan-y;}
+  canvas.grafico{width:100%;max-width:100%;display:block;touch-action:pan-y;}
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
   @media (max-width:760px){.grid2{grid-template-columns:1fr;}}
 
   .tooltip-grafico{
-    position:fixed;pointer-events:none;background:#191919;color:#fff;
+    position:fixed;pointer-events:none;background:var(--ink);color:#fff;
+    font-family:"Inter",sans-serif;
     font-size:12.5px;padding:6px 9px;border-radius:7px;z-index:50;
     max-width:220px;line-height:1.35;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2);
   }
 
-  table{width:100%;border-collapse:collapse;font-size:13.5px;}
-  th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap;}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;font-family:"Inter",sans-serif;}
+  th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;}
   th{color:var(--ink2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;user-select:none;}
-  th.ativo{color:var(--blue);}
+  th.ativo{color:var(--gold);}
   td.num,th.num{text-align:right;}
   .tabela-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-  .tag-clube{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:700;color:#fff;}
-  .tag-clube.Grêmio{background:var(--blue);}
-  .tag-clube.Inter{background:var(--red);}
-  tbody tr:hover{background:#f6f8fc;}
+  .ficha{display:inline-block;padding:2px 10px;border-radius:999px;font-family:"Inter",sans-serif;font-weight:700;font-size:11.5px;}
+  .ficha.Grêmio{background:rgba(13,128,191,.14);color:var(--gremio);}
+  .ficha.Inter{background:rgba(215,20,26,.14);color:var(--inter);}
+  tbody tr:hover{background:rgba(30,30,30,.035);}
 
   .jogadores-controles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
-  .jogadores-controles input, .jogadores-controles select{padding:7px 9px;border-radius:8px;border:1px solid var(--border);font-size:13px;}
+  .jogadores-controles input, .jogadores-controles select{padding:7px 9px;border-radius:8px;border:1px solid var(--border);background:var(--bg);font-family:"Inter",sans-serif;font-size:13px;color:var(--ink);}
   .jogadores-controles input{flex:1;min-width:140px;}
 
-  .como-feito{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px 16px;margin-top:8px;}
-  .como-feito summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0;}
-  .como-feito .corpo{font-size:13.5px;color:var(--ink);padding-bottom:14px;}
+  .como-feito{background:var(--card);border:none;border-radius:var(--radius);padding:4px 18px;margin-top:8px;}
+  .como-feito summary{cursor:pointer;font-family:"Archivo",sans-serif;font-weight:700;font-size:14px;padding:14px 0;}
+  .como-feito .corpo{font-family:"Inter",sans-serif;font-size:13.5px;color:var(--ink);padding-bottom:16px;}
   .como-feito ul{padding-left:20px;margin:8px 0;}
   .como-feito li{margin-bottom:5px;}
 
-  footer.rodape{max-width:1180px;margin:0 auto;padding:10px 20px 40px;font-size:12.5px;color:var(--ink2);}
+  footer.rodape{max-width:1180px;margin:0 auto;padding:14px 20px 44px;font-family:"Inter",sans-serif;font-size:12.5px;color:var(--ink2);}
 
   .vazio{padding:30px;text-align:center;color:var(--ink2);font-size:14px;}
 </style>
@@ -200,11 +222,28 @@
 
 <header class="top">
   <div class="wrap">
-    <h1>Raio-X dos reforços Grenal · 2016–2026</h1>
-    <p>Todas as chegadas de Grêmio e Inter desde 1º de janeiro de 2016 até o fechamento da janela de 2026 — filtre por nacionalidade, período, valor, diretor executivo e muito mais.</p>
-    <p class="byline">Projeto de Jeremias Wernek · <a href="https://youtube.com/jeremiaswernek" target="_blank" rel="noopener">YouTube</a> · <a href="https://instagram.com/jeremiaswernek" target="_blank" rel="noopener">Instagram</a></p>
+    <div class="marca" aria-hidden="true">JW</div>
+    <div class="cabecalho-texto">
+      <h1>Raio-X dos reforços Grenal · 2016–2026</h1>
+      <p>Todas as chegadas de Grêmio e Inter desde 1º de janeiro de 2016 até o fechamento da janela de 2026.</p>
+    </div>
+    <div class="icones-sociais">
+      <a href="https://youtube.com/jeremiaswernek" target="_blank" rel="noopener" aria-label="YouTube">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M23 7.2c0-2-1.4-3.6-3.3-3.8C16.9 3 12 3 12 3s-4.9 0-7.7.4C2.4 3.6 1 5.2 1 7.2 .8 9 .8 10.8 .8 12.6s0 3.6.2 5.4c.2 2 1.6 3.6 3.5 3.8 2.8.4 7.5.4 7.5.4s4.9 0 7.7-.4c1.9-.2 3.3-1.8 3.5-3.8.2-1.8.2-3.6.2-5.4s0-3.6-.2-5.4ZM9.7 16.1V9.1l6.3 3.5-6.3 3.5Z"/></svg>
+      </a>
+      <a href="https://instagram.com/jeremiaswernek" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg>
+      </a>
+    </div>
   </div>
 </header>
+
+<section class="hero">
+  <div class="hero-wrap">
+    <h2 class="manchete" id="manchete"></h2>
+    <p class="conclusao" id="conclusao"></p>
+  </div>
+</section>
 
 <div class="layout">
   <button id="filtrosBtn" type="button">Filtros ▾</button>
@@ -286,12 +325,14 @@
     <div id="semDados" class="vazio" style="display:none;">Nenhum reforço encontrado com esses filtros.</div>
 
     <div id="kpis" class="kpis"></div>
-    <div id="fraseDiretor" class="frase-diretor"></div>
 
     <div class="cartao">
       <div class="cartao-topo">
-        <h3>Reforços por temporada</h3>
-        <div style="display:flex;gap:8px;align-items:center;">
+        <div>
+          <h3 class="titulo-grafico" id="tituloTemporada"></h3>
+          <p class="legenda-grafico">Total de reforços por temporada, por clube. Troque a métrica no seletor.</p>
+        </div>
+        <div class="controles">
           <select id="metricaTemporada">
             <option value="reforcos">Reforços</option>
             <option value="estrangeiros">Estrangeiros</option>
@@ -306,28 +347,40 @@
     <div class="grid2">
       <div class="cartao">
         <div class="cartao-topo">
-          <h3>Por janela de contratação</h3>
+          <div>
+            <h3 class="titulo-grafico" id="tituloJanela"></h3>
+            <p class="legenda-grafico">Reforços por janela de contratação, com o total de brasileiros e estrangeiros em cada uma.</p>
+          </div>
           <button class="baixar-btn" data-chart="janela">⬇ Baixe a imagem</button>
         </div>
         <canvas class="grafico" id="chartJanela" height="180"></canvas>
       </div>
       <div class="cartao">
         <div class="cartao-topo">
-          <h3>Por tipo de negociação</h3>
+          <div>
+            <h3 class="titulo-grafico" id="tituloTipo"></h3>
+            <p class="legenda-grafico">Reforços por tipo de negociação, com o total de brasileiros e estrangeiros em cada tipo.</p>
+          </div>
           <button class="baixar-btn" data-chart="tipo">⬇ Baixe a imagem</button>
         </div>
         <canvas class="grafico" id="chartTipo" height="220"></canvas>
       </div>
       <div class="cartao">
         <div class="cartao-topo">
-          <h3>Liga de origem (top 12)</h3>
+          <div>
+            <h3 class="titulo-grafico" id="tituloLiga"></h3>
+            <p class="legenda-grafico">As 12 ligas de origem com mais reforços no recorte, com o total de estrangeiros em cada uma.</p>
+          </div>
           <button class="baixar-btn" data-chart="liga">⬇ Baixe a imagem</button>
         </div>
         <canvas class="grafico" id="chartLiga" height="320"></canvas>
       </div>
       <div class="cartao">
         <div class="cartao-topo">
-          <h3>Nacionalidade (top 12)</h3>
+          <div>
+            <h3 class="titulo-grafico" id="tituloNacionalidade"></h3>
+            <p class="legenda-grafico">As 12 nacionalidades com mais reforços no recorte.</p>
+          </div>
           <button class="baixar-btn" data-chart="nacionalidade">⬇ Baixe a imagem</button>
         </div>
         <canvas class="grafico" id="chartNacionalidade" height="320"></canvas>
@@ -335,7 +388,8 @@
     </div>
 
     <div class="cartao">
-      <h3>Reforços por diretor executivo</h3>
+      <h3 class="titulo-grafico">Reforços por diretor executivo</h3>
+      <p class="legenda-grafico" style="margin-bottom:12px;">Reforços agrupados por diretor executivo, considerando o recorte selecionado.</p>
       <div class="tabela-scroll">
         <table id="tabelaDiretores">
           <thead><tr>
@@ -355,7 +409,8 @@
     </div>
 
     <div class="cartao">
-      <h3>Títulos do clube por temporada</h3>
+      <h3 class="titulo-grafico">Títulos do clube por temporada</h3>
+      <p class="legenda-grafico" style="margin-bottom:12px;">Títulos conquistados por Grêmio e Inter em cada temporada do recorte.</p>
       <div class="tabela-scroll">
         <table id="tabelaTitulos">
           <thead><tr><th>Clube</th><th>Temporada</th><th>Títulos</th></tr></thead>
@@ -365,7 +420,8 @@
     </div>
 
     <div class="cartao">
-      <h3>Lista de jogadores</h3>
+      <h3 class="titulo-grafico">Lista de jogadores</h3>
+      <p class="legenda-grafico" style="margin-bottom:12px;">Todos os reforços do recorte, um por linha — busque pelo nome ou ordene pelas colunas.</p>
       <div class="jogadores-controles">
         <input type="search" id="buscaJogador" placeholder="Buscar jogador...">
         <select id="ordemJogador">
@@ -410,7 +466,7 @@
 </div>
 
 <footer class="rodape">
-  Raio-X dos reforços Grenal · dados: Transfermarkt, SofaScore, WhoScored, ogol · <a href="https://youtube.com/jeremiaswernek" target="_blank" rel="noopener">@jeremiaswernek</a>
+  Raio-X dos reforços Grenal · Jeremias Wernek · dados: Transfermarkt, SofaScore, WhoScored e ogol
 </footer>
 
 <div class="tooltip-grafico" id="tooltip"></div>
@@ -424,6 +480,15 @@ const fmtInt = n => Math.round(n).toLocaleString('pt-BR');
 const fmtDec = (n,d=1) => n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
 const fmtEuro = n => '€ ' + fmtDec(n,1) + ' mi';
 const fmtDataBR = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; };
+
+/* ---------- identidade visual ---------- */
+const COR_CLUBE = {'Grêmio':'#0D80BF','Inter':'#D7141A'};
+const COR = {gold:'#C9A227', green:'#2E8B57', ink:'#1E1E1E', ink2:'#6B6B6B'};
+
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function fragmentsToHTML(fragments){
+  return fragments.map(f=> f.color ? `<strong style="color:${f.color}">${escapeHtml(f.text)}</strong>` : escapeHtml(f.text)).join('');
+}
 
 /* ---------- CSV parser (RFC4180) ---------- */
 function parseCSV(text){
@@ -566,13 +631,44 @@ function wrapText(ctx, text, x, y, maxW, lineH, maxLines=3){
   lines.forEach((l,i)=>ctx.fillText(l, x, y+i*lineH));
   return y + lines.length*lineH;
 }
+function drawRichWrapped(ctx, fragments, x, y, maxW, lineH, fontSpec, maxLines=3){
+  ctx.font = fontSpec;
+  const words=[];
+  fragments.forEach(f=>{
+    String(f.text).split(/(\s+)/).filter(t=>t.length).forEach(t=>{
+      if(/^\s+$/.test(t)){
+        if(words.length) words[words.length-1].w += t;
+        else words.push({w:t, color:f.color});
+      } else {
+        words.push({w:t, color:f.color});
+      }
+    });
+  });
+  let lineWords=[], lineWidth=0, lines=[];
+  words.forEach(item=>{
+    const w = ctx.measureText(item.w).width;
+    if(lineWidth+w>maxW && lineWords.length){ lines.push(lineWords); lineWords=[]; lineWidth=0; }
+    lineWords.push(item); lineWidth+=w;
+  });
+  if(lineWords.length) lines.push(lineWords);
+  lines = lines.slice(0,maxLines);
+  lines.forEach((line,li)=>{
+    let cx=x;
+    line.forEach(item=>{
+      ctx.fillStyle = item.color || COR.ink;
+      ctx.fillText(item.w, cx, y+li*lineH);
+      cx += ctx.measureText(item.w).width;
+    });
+  });
+  return y + lines.length*lineH;
+}
 
 /* ---------- gráfico: barras agrupadas por temporada ---------- */
 function drawGroupedBars(ctx, rect, categories, series, fmtValue){
   const {x,y,width,height}=rect;
   const fs = Math.max(0.72, width/700);
   const legendH = 24*fs;
-  const topPad = legendH+8*fs;
+  const topPad = legendH+22*fs;
   const bottomPad = 30*fs;
   const leftPad = 46*fs;
   const plotX=x+leftPad, plotY=y+topPad;
@@ -581,7 +677,7 @@ function drawGroupedBars(ctx, rect, categories, series, fmtValue){
   const niceMax = niceCeil(maxVal);
   const steps=4;
   ctx.textAlign='right'; ctx.textBaseline='middle';
-  ctx.font=`${12*fs}px system-ui,sans-serif`; ctx.fillStyle='#666666'; ctx.strokeStyle='#e7e7e7'; ctx.lineWidth=1;
+  ctx.font=`${12*fs}px "Inter",sans-serif`; ctx.fillStyle=COR.ink2; ctx.strokeStyle='rgba(30,30,30,.07)'; ctx.lineWidth=1;
   for(let i=0;i<=steps;i++){
     const v=niceMax*i/steps;
     const yy=plotY+plotH-(v/niceMax)*plotH;
@@ -601,18 +697,23 @@ function drawGroupedBars(ctx, rect, categories, series, fmtValue){
       ctx.fillStyle=s.color;
       roundTopRectPath(ctx,bx,by,Math.max(barW,1),Math.max(h,0),3*fs);
       ctx.fill();
+      if(v>0){
+        ctx.fillStyle=s.color; ctx.textAlign='center'; ctx.textBaseline='bottom';
+        ctx.font=`${10.5*fs}px "Inter",sans-serif`;
+        ctx.fillText(fmtValue(v), bx+barW/2, Math.max(by-3*fs, plotY+10*fs));
+      }
       rects.push({x:bx,y:by,w:Math.max(barW,1),h:Math.max(h,2),label:`${s.name} · ${cat}`,value:v,fmtValue});
     });
-    ctx.fillStyle='#666666'; ctx.textAlign='center'; ctx.textBaseline='top';
-    ctx.font=`${11.5*fs}px system-ui,sans-serif`;
+    ctx.fillStyle=COR.ink2; ctx.textAlign='center'; ctx.textBaseline='top';
+    ctx.font=`${11.5*fs}px "Inter",sans-serif`;
     ctx.fillText(String(cat), plotX+ci*groupW+groupW/2, plotY+plotH+6*fs);
   });
-  ctx.strokeStyle='#c2c2c2'; ctx.beginPath(); ctx.moveTo(plotX,plotY+plotH); ctx.lineTo(plotX+plotW,plotY+plotH); ctx.stroke();
+  ctx.strokeStyle='rgba(30,30,30,.22)'; ctx.beginPath(); ctx.moveTo(plotX,plotY+plotH); ctx.lineTo(plotX+plotW,plotY+plotH); ctx.stroke();
   let lx=x;
-  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font=`${12.5*fs}px "Inter",sans-serif`;
   series.forEach(s=>{
     ctx.fillStyle=s.color; ctx.fillRect(lx,y+6*fs,11*fs,11*fs);
-    ctx.fillStyle='#191919'; ctx.fillText(s.name, lx+15*fs, y+11.5*fs);
+    ctx.fillStyle=COR.ink; ctx.fillText(s.name, lx+15*fs, y+11.5*fs);
     lx += ctx.measureText(s.name).width + 15*fs + 18*fs;
   });
   return rects;
@@ -626,18 +727,18 @@ function drawHorizontalStacked(ctx, rect, categories, fmtValue){
   const y = rect.y+legendH;
   const height = rect.height-legendH;
 
-  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font=`${12.5*fs}px "Inter",sans-serif`;
   let lx = x;
-  [['Brasileiros','#9c9c9c'],['Estrangeiros','#6a4ce2']].forEach(([label,color])=>{
+  [['Brasileiros',COR.ink2],['Estrangeiros',COR.gold]].forEach(([label,color])=>{
     ctx.fillStyle=color; ctx.fillRect(lx, rect.y+6*fs, 11*fs, 11*fs);
-    ctx.fillStyle='#191919'; ctx.fillText(label, lx+15*fs, rect.y+11.5*fs);
+    ctx.fillStyle=COR.ink; ctx.fillText(label, lx+15*fs, rect.y+11.5*fs);
     lx += ctx.measureText(label).width + 15*fs + 18*fs;
   });
 
   const n = categories.length;
   const rowH = height/n;
   const barH = Math.min(rowH*0.62, 22*fs);
-  ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+  ctx.font=`${12.5*fs}px "Inter",sans-serif`;
   let labelW = 0;
   categories.forEach(c=>{ labelW = Math.max(labelW, ctx.measureText(c.label).width); });
   labelW = Math.min(Math.max(labelW+8*fs, 70*fs), width*0.36);
@@ -649,8 +750,8 @@ function drawHorizontalStacked(ctx, rect, categories, fmtValue){
   categories.forEach((c,i)=>{
     const rowY = y+i*rowH;
     const cy = rowY+(rowH-barH)/2;
-    ctx.fillStyle='#191919'; ctx.textAlign='right'; ctx.textBaseline='middle';
-    ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+    ctx.fillStyle=COR.ink; ctx.textAlign='right'; ctx.textBaseline='middle';
+    ctx.font=`${12.5*fs}px "Inter",sans-serif`;
     ctx.fillText(truncateText(ctx,c.label,labelW-8*fs), x+labelW-8*fs, cy+barH/2);
     const brasil = c.total-c.estrangeiros;
     const wBrasil = (brasil/maxTotal)*barAreaW;
@@ -660,11 +761,11 @@ function drawHorizontalStacked(ctx, rect, categories, fmtValue){
       ctx.save();
       roundedRectPath(ctx, barAreaX, cy, totalW, barH, 3*fs);
       ctx.clip();
-      ctx.fillStyle='#9c9c9c'; ctx.fillRect(barAreaX, cy, wBrasil+1, barH);
-      ctx.fillStyle='#6a4ce2'; ctx.fillRect(barAreaX+wBrasil, cy, wEstr+1, barH);
+      ctx.fillStyle=COR.ink2; ctx.fillRect(barAreaX, cy, wBrasil+1, barH);
+      ctx.fillStyle=COR.gold; ctx.fillRect(barAreaX+wBrasil, cy, wEstr+1, barH);
       ctx.restore();
     }
-    ctx.fillStyle='#191919'; ctx.textAlign='left'; ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+    ctx.fillStyle=COR.ink; ctx.textAlign='left'; ctx.font=`${12.5*fs}px "Inter",sans-serif`;
     ctx.fillText(fmtValue(c.total), barAreaX+totalW+6*fs, cy+barH/2);
     rects.push({x:barAreaX,y:cy,w:Math.max(totalW,4),h:barH,label:c.label,total:c.total,estrangeiros:c.estrangeiros,brasil});
   });
@@ -736,30 +837,29 @@ function filtrosResumo(f){
   return partes.length? partes.join(' · ') : `Todos os reforços · ${ANO_MIN}–${ANO_MAX}`;
 }
 
-function exportarImagem(chartId, titulo){
+async function exportarImagem(chartId){
   const chart = CHARTS[chartId];
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+
   const canvas = document.createElement('canvas');
   canvas.width=1080; canvas.height=1350;
   const ctx = canvas.getContext('2d');
-  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,1080,1350);
+  ctx.fillStyle='#F7F5F0'; ctx.fillRect(0,0,1080,1350);
+  ctx.textAlign='left'; ctx.textBaseline='alphabetic';
 
-  ctx.fillStyle='#191919'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
-  ctx.font='700 42px system-ui,sans-serif';
-  let yy = wrapText(ctx, 'Raio-X dos reforços Grenal', 56, 92, 968, 48, 2);
+  let yy = drawRichWrapped(ctx, [{text:'Raio-X dos reforços Grenal'}], 56, 92, 968, 46, '800 38px "Archivo",sans-serif', 2);
+  yy = drawRichWrapped(ctx, chart.fragments||[{text:''}], 56, yy+38, 968, 40, '800 32px "Archivo",sans-serif', 2) + 14;
 
-  ctx.fillStyle='#257de0'; ctx.font='600 32px system-ui,sans-serif';
-  yy = wrapText(ctx, titulo, 56, yy+36, 968, 38, 2) + 14;
-
-  ctx.fillStyle='#666666'; ctx.font='400 23px system-ui,sans-serif';
-  yy = wrapText(ctx, filtrosResumo(filtros), 56, yy+22, 968, 29, 3) + 20;
+  ctx.fillStyle=COR.ink2; ctx.font='400 22px "Inter",sans-serif';
+  yy = wrapText(ctx, filtrosResumo(filtros), 56, yy+22, 968, 28, 3) + 22;
 
   const chartTop = Math.max(yy, 230);
   const chartRect = {x:56, y:chartTop, width:968, height:1350-chartTop-80};
   chart.drawFn(ctx, chartRect);
 
-  ctx.strokeStyle='#e7e7e7'; ctx.lineWidth=2;
+  ctx.strokeStyle='rgba(30,30,30,.14)'; ctx.lineWidth=2;
   ctx.beginPath(); ctx.moveTo(56,1300); ctx.lineTo(1024,1300); ctx.stroke();
-  ctx.fillStyle='#666666'; ctx.font='500 22px system-ui,sans-serif'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillStyle=COR.ink2; ctx.font='500 21px "Inter",sans-serif'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
   ctx.fillText('Raio-X dos reforços Grenal · @jeremiaswernek · dados: Transfermarkt', 56, 1330);
 
   canvas.toBlob(blob=>{
@@ -774,15 +874,7 @@ function exportarImagem(chartId, titulo){
 document.addEventListener('click', e=>{
   const btn = e.target.closest('.baixar-btn');
   if(!btn) return;
-  const id = btn.dataset.chart;
-  const titulos = {
-    temporada:'Reforços por temporada',
-    janela:'Por janela de contratação',
-    tipo:'Por tipo de negociação',
-    liga:'Liga de origem (top 12)',
-    nacionalidade:'Nacionalidade (top 12)',
-  };
-  exportarImagem(id, titulos[id]||id);
+  exportarImagem(btn.dataset.chart);
 });
 
 /* ---------- helpers de domínio ---------- */
@@ -1036,8 +1128,8 @@ function filteredPlayers(){ return PLAYERS.filter(p=>matches(p,filtros)); }
 function render(){
   const fp = filteredPlayers();
   document.getElementById('semDados').style.display = fp.length? 'none':'block';
+  renderHero(fp);
   renderKPIs(fp);
-  renderFraseDiretor(fp);
   renderChartTemporada(fp);
   renderChartJanela(fp);
   renderChartTipo(fp);
@@ -1046,6 +1138,79 @@ function render(){
   renderDiretores();
   renderTitulos();
   renderJogadores();
+}
+
+/* ---------- manchete + parágrafo de conclusão ---------- */
+function renderHero(fp){
+  const {manchete, conclusao} = gerarMancheteEConclusao(fp);
+  document.getElementById('manchete').innerHTML = fragmentsToHTML(manchete);
+  document.getElementById('conclusao').innerHTML = fragmentsToHTML(conclusao);
+}
+
+function gerarMancheteEConclusao(fp){
+  if(!fp.length){
+    return {
+      manchete:[{text:'Nenhum reforço encontrado com esses filtros'}],
+      conclusao:[{text:'Ajuste os filtros para ver reforços do recorte selecionado.'}],
+    };
+  }
+  const total = fp.length;
+  const porClube = {'Grêmio':0,'Inter':0};
+  fp.forEach(p=>{ porClube[p.clube] = (porClube[p.clube]||0)+1; });
+  const clubesAtivos = ['Grêmio','Inter'].filter(c=>filtros.clubes.has(c));
+  const estr = fp.filter(p=>p.estrangeiro==='sim').length;
+  const pctEstr = Math.round(estr/total*100);
+  const investimento = fp.reduce((s,p)=>s+(p.valor_pago_eur_mi?parseFloat(p.valor_pago_eur_mi):0),0);
+  const campeoes = fp.filter(p=>+p.n_titulos>0).length;
+  const porDiretor = {};
+  fp.forEach(p=>{ porDiretor[p.diretor]=(porDiretor[p.diretor]||0)+1; });
+  let topDiretor=null, topDiretorN=0;
+  Object.entries(porDiretor).forEach(([d,n])=>{ if(n>topDiretorN){topDiretorN=n;topDiretor=d;} });
+
+  let manchete;
+  if(clubesAtivos.length===2 && porClube['Grêmio']!==porClube['Inter']){
+    const vencedor = porClube['Grêmio']>porClube['Inter'] ? 'Grêmio' : 'Inter';
+    const outro = vencedor==='Grêmio' ? 'Inter' : 'Grêmio';
+    manchete = [
+      {text:vencedor, color:COR_CLUBE[vencedor]},
+      {text:' trouxe mais reforços que o '},
+      {text:outro, color:COR_CLUBE[outro]},
+      {text:' no recorte selecionado'},
+    ];
+  } else if(clubesAtivos.length===2){
+    manchete = [
+      {text:'Grêmio', color:COR_CLUBE['Grêmio']},
+      {text:' e '},
+      {text:'Inter', color:COR_CLUBE['Inter']},
+      {text:' empatam em reforços no recorte selecionado'},
+    ];
+  } else {
+    const c = clubesAtivos[0] || '';
+    manchete = [
+      {text:c, color:COR_CLUBE[c]},
+      {text:' fechou '},
+      {text:fmtInt(total), color:COR.gold},
+      {text:' reforços no recorte selecionado'},
+    ];
+  }
+
+  const conclusao = [
+    {text:'Foram '},
+    {text:fmtInt(total), color:COR.gold},
+    {text:` reforços entre ${filtros.deAno} e ${filtros.ateAno}, sendo `},
+    {text:fmtInt(estr), color:COR.gold},
+    {text:` estrangeiros (${pctEstr}%) e um investimento noticiado de `},
+    {text:fmtEuro(investimento), color:COR.green},
+    {text:'. '},
+    {text:topDiretor||'—', color:COR.gold},
+    {text:' foi quem mais contratou, com '},
+    {text:`${fmtInt(topDiretorN)} ${topDiretorN===1?'reforço':'reforços'}`, color:COR.gold},
+    {text:', e '},
+    {text:fmtInt(campeoes), color:COR.green},
+    {text:` ${campeoes===1?'desses reforços foi campeão':'desses reforços foram campeões'} pelo clube.`},
+  ];
+
+  return {manchete, conclusao};
 }
 
 function renderKPIs(fp){
@@ -1059,27 +1224,71 @@ function renderKPIs(fp){
   const pct = total? (estr/total*100):0;
 
   const kpis = [
-    [fmtInt(total), 'Reforços', ''],
-    [fmtInt(estr), 'Estrangeiros', total?`${fmtDec(pct,0)}% do total`:''],
-    [fmtEuro(investimento), 'Investimento noticiado', ''],
-    [fmtDec(idadeMedia,1)+' anos', 'Idade média na chegada', ''],
-    [fmtDec(jogosPorReforco,1), 'Jogos por reforço', ''],
-    [fmtInt(ga), 'Gols + assistências', ''],
-    [fmtInt(campeoes), 'Reforços campeões', total?`${fmtDec(campeoes/total*100,0)}% do total`:''],
+    [fmtInt(total), 'Reforços', '', null],
+    [fmtInt(estr), 'Estrangeiros', total?`${fmtDec(pct,0)}% do total`:'', COR.gold],
+    [fmtEuro(investimento), 'Investimento noticiado', '', null],
+    [fmtDec(idadeMedia,1)+' anos', 'Idade média na chegada', '', null],
+    [fmtDec(jogosPorReforco,1), 'Jogos por reforço', '', null],
+    [fmtInt(ga), 'Gols + assistências', '', null],
+    [fmtInt(campeoes), 'Reforços campeões', total?`${fmtDec(campeoes/total*100,0)}% do total`:'', COR.green],
   ];
-  document.getElementById('kpis').innerHTML = kpis.map(([v,l,extra])=>`
-    <div class="kpi"><div class="valor tabular">${v}</div><div class="rotulo">${l}</div>${extra?`<div class="extra">${extra}</div>`:''}</div>
+  document.getElementById('kpis').innerHTML = kpis.map(([v,l,extra,cor])=>`
+    <div class="kpi"><div class="valor tabular">${v}</div><div class="rotulo">${l}</div>${extra?`<div class="extra" style="color:${cor||'var(--ink2)'}">${extra}</div>`:''}</div>
   `).join('');
 }
 
-function renderFraseDiretor(fp){
-  const el = document.getElementById('fraseDiretor');
-  if(!fp.length){ el.innerHTML = 'Nenhum reforço no recorte selecionado.'; return; }
-  const porDiretor = {};
-  fp.forEach(p=>{ porDiretor[p.diretor]=(porDiretor[p.diretor]||0)+1; });
-  let top=null, topN=0;
-  Object.entries(porDiretor).forEach(([d,n])=>{ if(n>topN){topN=n;top=d;} });
-  el.innerHTML = `No recorte selecionado, <strong>${top}</strong> foi quem mais trouxe reforços: <strong>${fmtInt(topN)}</strong> ${topN===1?'reforço':'reforços'}.`;
+/* ---------- frases-conclusão de cada gráfico ---------- */
+function fraseTemporada(fp){
+  const clubesAtivos = ['Grêmio','Inter'].filter(c=>filtros.clubes.has(c));
+  if(clubesAtivos.length===2){
+    const porClube={'Grêmio':0,'Inter':0};
+    fp.forEach(p=>porClube[p.clube]++);
+    if(porClube['Grêmio']===porClube['Inter']){
+      return [{text:'Grêmio',color:COR_CLUBE['Grêmio']},{text:' e '},{text:'Inter',color:COR_CLUBE['Inter']},{text:' empatam nas temporadas selecionadas'}];
+    }
+    const vencedor = porClube['Grêmio']>porClube['Inter']?'Grêmio':'Inter';
+    const outro = vencedor==='Grêmio'?'Inter':'Grêmio';
+    return [{text:vencedor, color:COR_CLUBE[vencedor]},{text:' trouxe mais reforços que o '},{text:outro,color:COR_CLUBE[outro]},{text:' nas temporadas selecionadas'}];
+  }
+  const c = clubesAtivos[0];
+  return c? [{text:c,color:COR_CLUBE[c]},{text:' fechou '},{text:fmtInt(fp.length),color:COR.gold},{text:' reforços nas temporadas selecionadas'}] : [{text:'Nenhum clube selecionado'}];
+}
+
+function fraseJanela(fp){
+  if(!fp.length) return [{text:'Sem reforços suficientes para apontar a janela mais comum'}];
+  const porJanela={};
+  fp.forEach(p=>porJanela[p.janela]=(porJanela[p.janela]||0)+1);
+  let top=null, topN=-1;
+  Object.entries(porJanela).forEach(([k,v])=>{ if(v>topN){topN=v;top=k;} });
+  const pct = Math.round(topN/fp.length*100);
+  return [{text:'A maior parte dos reforços chega '},{text:top.toLowerCase(), color:COR.gold},{text:` (${pct}% do recorte)`}];
+}
+
+function fraseTipo(fp){
+  if(!fp.length) return [{text:'Sem reforços suficientes para apontar o tipo mais comum'}];
+  const porTipo={};
+  fp.forEach(p=>porTipo[p.tipo]=(porTipo[p.tipo]||0)+1);
+  let top=null, topN=-1;
+  Object.entries(porTipo).forEach(([k,v])=>{ if(v>topN){topN=v;top=k;} });
+  return [{text:top, color:COR.gold},{text:' é o tipo de negociação mais comum no recorte'}];
+}
+
+function fraseLiga(fp){
+  if(!fp.length) return [{text:'Sem reforços suficientes para apontar a liga mais comum'}];
+  const porLiga={};
+  fp.forEach(p=>porLiga[p.liga_origem]=(porLiga[p.liga_origem]||0)+1);
+  let top=null, topN=-1;
+  Object.entries(porLiga).forEach(([k,v])=>{ if(v>topN){topN=v;top=k;} });
+  return [{text:top, color:COR.gold},{text:' é a liga de origem mais comum entre os reforços'}];
+}
+
+function fraseNacionalidade(fp){
+  if(!fp.length) return [{text:'Sem reforços suficientes para apontar a nacionalidade mais comum'}];
+  const porNac={};
+  fp.forEach(p=>porNac[p.nacionalidade]=(porNac[p.nacionalidade]||0)+1);
+  let top=null, topN=-1;
+  Object.entries(porNac).forEach(([k,v])=>{ if(v>topN){topN=v;top=k;} });
+  return [{text:top, color:COR.gold},{text:' é a nacionalidade mais comum entre os reforços'}];
 }
 
 function renderChartTemporada(fp){
@@ -1087,7 +1296,6 @@ function renderChartTemporada(fp){
   const seasons = [];
   for(let a=filtros.deAno;a<=filtros.ateAno;a++) seasons.push(a);
   const clubesAtivos = ['Grêmio','Inter'].filter(c=>filtros.clubes.has(c));
-  const cores = {'Grêmio':'#257de0','Inter':'#ec4647'};
   const series = clubesAtivos.map(c=>{
     const values = new Map();
     seasons.forEach(s=>{
@@ -1098,7 +1306,7 @@ function renderChartTemporada(fp){
       else v = rows.reduce((acc,r)=>acc+(r.valor_pago_eur_mi?parseFloat(r.valor_pago_eur_mi):0),0);
       values.set(s,v);
     });
-    return {name:c, color:cores[c], values};
+    return {name:c, color:COR_CLUBE[c], values};
   });
   const fmtValue = metrica==='investimento' ? ((v,axis)=>axis? (v>=1?fmtDec(v,0):fmtDec(v,1)) : fmtEuro(v)) : ((v)=>fmtInt(v));
 
@@ -1106,6 +1314,8 @@ function renderChartTemporada(fp){
   const canvas = document.getElementById('chartTemporada');
   if(!CHARTS.temporada) registerChart('temporada', canvas, 260, drawFn, 'bar');
   else CHARTS.temporada.drawFn = drawFn;
+  CHARTS.temporada.fragments = fraseTemporada(fp);
+  document.getElementById('tituloTemporada').innerHTML = fragmentsToHTML(CHARTS.temporada.fragments);
   CHARTS.temporada.redraw();
 }
 
@@ -1143,18 +1353,26 @@ function mountStackedChart(key, canvasId, cssH, data){
 function renderChartJanela(fp){
   const data = agruparJanelaTipo(fp,'janela',['Início do ano (jan–abr)','Meio do ano (jun–set)','Fora de janela']);
   mountStackedChart('janela','chartJanela',Math.max(120,data.length*46),data);
+  CHARTS.janela.fragments = fraseJanela(fp);
+  document.getElementById('tituloJanela').innerHTML = fragmentsToHTML(CHARTS.janela.fragments);
 }
 function renderChartTipo(fp){
   const data = agruparJanelaTipo(fp,'tipo');
   mountStackedChart('tipo','chartTipo',Math.max(140,data.length*40),data);
+  CHARTS.tipo.fragments = fraseTipo(fp);
+  document.getElementById('tituloTipo').innerHTML = fragmentsToHTML(CHARTS.tipo.fragments);
 }
 function renderChartLiga(fp){
   const data = agruparTop(fp,'liga_origem',12);
   mountStackedChart('liga','chartLiga',Math.max(200,data.length*26),data);
+  CHARTS.liga.fragments = fraseLiga(fp);
+  document.getElementById('tituloLiga').innerHTML = fragmentsToHTML(CHARTS.liga.fragments);
 }
 function renderChartNacionalidade(fp){
   const data = agruparTop(fp,'nacionalidade',12);
   mountStackedChart('nacionalidade','chartNacionalidade',Math.max(200,data.length*26),data);
+  CHARTS.nacionalidade.fragments = fraseNacionalidade(fp);
+  document.getElementById('tituloNacionalidade').innerHTML = fragmentsToHTML(CHARTS.nacionalidade.fragments);
 }
 
 function renderDiretores(){
@@ -1189,7 +1407,7 @@ function renderDiretores(){
 
   document.querySelector('#tabelaDiretores tbody').innerHTML = linhas.map(l=>`
     <tr>
-      <td><span class="tag-clube ${l.clube}">${l.clube}</span></td>
+      <td><span class="ficha ${l.clube}">${l.clube}</span></td>
       <td>${l.diretor}</td>
       <td>${l.periodo}</td>
       <td class="num tabular">${fmtInt(l.reforcos)}</td>
@@ -1205,7 +1423,7 @@ function renderDiretores(){
 function renderTitulos(){
   const linhas = TITULOS.filter(t=> filtros.clubes.has(t.clube) && +t.temporada>=filtros.deAno && +t.temporada<=filtros.ateAno);
   document.querySelector('#tabelaTitulos tbody').innerHTML = linhas.map(t=>`
-    <tr><td><span class="tag-clube ${t.clube}">${t.clube}</span></td><td class="tabular">${t.temporada}</td><td>${t.titulos}</td></tr>
+    <tr><td><span class="ficha ${t.clube}">${t.clube}</span></td><td class="tabular">${t.temporada}</td><td>${t.titulos}</td></tr>
   `).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--ink2);">Nenhum título no recorte.</td></tr>';
 }
 
@@ -1224,7 +1442,7 @@ function renderJogadores(){
   fp = [...fp].sort(cmp);
   document.querySelector('#tabelaJogadores tbody').innerHTML = fp.map(p=>`
     <tr>
-      <td><span class="tag-clube ${p.clube}">${p.clube}</span></td>
+      <td><span class="ficha ${p.clube}">${p.clube}</span></td>
       <td>${p.jogador}</td>
       <td>${p.posicao}</td>
       <td>${p.nacionalidade}</td>
@@ -1259,6 +1477,7 @@ async function init(){
     initFiltrosUI();
     aplicarURL();
     render();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(redrawAllCharts);
   } catch(err){
     document.getElementById('conteudo').innerHTML = `<div class="vazio">Não foi possível carregar os dados (${err.message}). Se você abriu este arquivo diretamente (file://), rode um servidor local, por exemplo: <code>python3 -m http.server</code>.</div>`;
     console.error(err);
