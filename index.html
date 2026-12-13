@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raio-X dos reforços Grenal 2016–2026</title>
+<meta name="description" content="Todas as chegadas de Grêmio e Inter de 2016 a 2026: nacionalidade, janela, dinheiro investido, faixa etária, origem, diretor executivo e retorno técnico.">
+<style>
+  :root{
+    --blue:#257de0;
+    --red:#ec4647;
+    --violet:#6a4ce2;
+    --gray:#9c9c9c;
+    --surface:#ffffff;
+    --page:#f6f7f9;
+    --ink:#191919;
+    --ink2:#666666;
+    --grid:#e7e7e7;
+    --baseline:#c2c2c2;
+    --border:rgba(11,11,11,.10);
+    --good:#0aac23;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--page);
+    color:var(--ink);
+    line-height:1.45;
+  }
+  a{color:var(--blue);}
+  h1,h2,h3{line-height:1.25;margin:0 0 .3em;}
+  .tabular{font-variant-numeric:tabular-nums;}
+
+  header.top{
+    background:var(--surface);
+    border-bottom:1px solid var(--border);
+    padding:18px 20px;
+  }
+  header.top .wrap{max-width:1180px;margin:0 auto;}
+  header.top h1{font-size:22px;}
+  header.top p{margin:2px 0 0;color:var(--ink2);font-size:14px;}
+  header.top .byline{margin-top:8px;font-size:13px;color:var(--ink2);}
+  header.top .byline a{color:var(--ink2);text-decoration:underline;}
+
+  .layout{
+    max-width:1180px;margin:0 auto;
+    padding:16px 20px 60px;
+    display:grid;
+    grid-template-columns:270px 1fr;
+    gap:20px;
+    align-items:start;
+  }
+  @media (max-width:880px){
+    .layout{grid-template-columns:1fr;}
+  }
+
+  #filtrosBtn{
+    display:none;
+    width:100%;
+    margin-bottom:10px;
+    padding:10px 14px;
+    border-radius:10px;
+    border:1px solid var(--border);
+    background:var(--surface);
+    font-weight:600;
+    font-size:14px;
+    color:var(--ink);
+  }
+  @media (max-width:880px){
+    #filtrosBtn{display:block;}
+    #filtrosPanel{display:none;}
+    #filtrosPanel.aberto{display:block;}
+  }
+
+  #filtrosPanel{
+    position:sticky; top:16px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:14px;
+    max-height:calc(100vh - 32px);
+    overflow:auto;
+  }
+  #filtrosPanel h2{font-size:15px;margin-bottom:10px;}
+  .filtro-clear{
+    width:100%;
+    margin-bottom:14px;
+    padding:8px 10px;
+    border-radius:8px;
+    border:1px solid var(--border);
+    background:var(--page);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    color:var(--ink);
+  }
+  .filtro-clear:hover{background:#eceff3;}
+
+  fieldset.filtro-simples{border:none;margin:0 0 14px;padding:0;}
+  fieldset.filtro-simples legend{font-size:12px;font-weight:700;color:var(--ink2);text-transform:uppercase;letter-spacing:.03em;margin-bottom:6px;padding:0;}
+  .check-row{display:flex;align-items:center;gap:7px;font-size:13.5px;padding:3px 0;cursor:pointer;}
+  .check-row input{accent-color:var(--blue);width:15px;height:15px;flex:none;}
+  .seg{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+  .seg button{flex:1;border:none;background:var(--surface);padding:6px 4px;font-size:12.5px;cursor:pointer;color:var(--ink2);}
+  .seg button.ativo{background:var(--blue);color:#fff;font-weight:600;}
+  .seg button+button{border-left:1px solid var(--border);}
+
+  .temporada-range{display:flex;align-items:center;gap:6px;}
+  .temporada-range select{flex:1;padding:6px;border-radius:7px;border:1px solid var(--border);font-size:13px;}
+
+  details.filtro-grupo{border:none;margin:0 0 12px;}
+  details.filtro-grupo summary{
+    list-style:none;cursor:pointer;font-size:12px;font-weight:700;color:var(--ink2);
+    text-transform:uppercase;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:center;
+    padding:2px 0;
+  }
+  details.filtro-grupo summary::-webkit-details-marker{display:none;}
+  details.filtro-grupo summary::after{content:"▾";font-size:11px;color:var(--ink2);transition:transform .15s;}
+  details.filtro-grupo[open] summary::after{transform:rotate(180deg);}
+  .filtro-contagem{font-weight:600;color:var(--blue);text-transform:none;letter-spacing:0;}
+  .filtro-corpo{margin-top:6px;max-height:220px;overflow:auto;padding-right:4px;}
+  .filtro-busca{width:100%;padding:6px 8px;border-radius:7px;border:1px solid var(--border);font-size:12.5px;margin-bottom:6px;}
+  .filtro-subgrupo{font-size:11px;font-weight:700;color:var(--ink2);margin:8px 0 2px;}
+  .check-row .periodo{color:var(--ink2);font-size:11.5px;}
+  .check-row.escondido{display:none;}
+
+  main{min-width:0;}
+
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:12px;}
+  .kpi{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 14px;}
+  .kpi .valor{font-size:24px;font-weight:700;}
+  .kpi .rotulo{font-size:12px;color:var(--ink2);margin-top:2px;}
+  .kpi .extra{font-size:11.5px;color:var(--blue);font-weight:600;}
+
+  .frase-diretor{
+    background:linear-gradient(135deg,#eef5ff,#fff);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:14.5px;
+    margin-bottom:18px;
+  }
+  .frase-diretor strong{color:var(--blue);}
+
+  .cartao{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:16px;
+    margin-bottom:18px;
+  }
+  .cartao-topo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;}
+  .cartao-topo h3{font-size:15px;}
+  .cartao-topo select{padding:6px 8px;border-radius:7px;border:1px solid var(--border);font-size:13px;}
+  .baixar-btn{
+    border:1px solid var(--border);background:var(--page);border-radius:7px;
+    padding:6px 10px;font-size:12.5px;cursor:pointer;color:var(--ink);white-space:nowrap;
+    display:inline-flex;align-items:center;gap:5px;
+  }
+  .baixar-btn:hover{background:#eceff3;}
+
+  canvas.grafico{width:100%;display:block;touch-action:pan-y;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+  @media (max-width:760px){.grid2{grid-template-columns:1fr;}}
+
+  .tooltip-grafico{
+    position:fixed;pointer-events:none;background:#191919;color:#fff;
+    font-size:12.5px;padding:6px 9px;border-radius:7px;z-index:50;
+    max-width:220px;line-height:1.35;display:none;box-shadow:0 4px 14px rgba(0,0,0,.2);
+  }
+
+  table{width:100%;border-collapse:collapse;font-size:13.5px;}
+  th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--grid);white-space:nowrap;}
+  th{color:var(--ink2);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.02em;cursor:pointer;user-select:none;}
+  th.ativo{color:var(--blue);}
+  td.num,th.num{text-align:right;}
+  .tabela-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .tag-clube{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:700;color:#fff;}
+  .tag-clube.Grêmio{background:var(--blue);}
+  .tag-clube.Inter{background:var(--red);}
+  tbody tr:hover{background:#f6f8fc;}
+
+  .jogadores-controles{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;}
+  .jogadores-controles input, .jogadores-controles select{padding:7px 9px;border-radius:8px;border:1px solid var(--border);font-size:13px;}
+  .jogadores-controles input{flex:1;min-width:140px;}
+
+  .como-feito{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:4px 16px;margin-top:8px;}
+  .como-feito summary{cursor:pointer;font-weight:700;font-size:14px;padding:12px 0;}
+  .como-feito .corpo{font-size:13.5px;color:var(--ink);padding-bottom:14px;}
+  .como-feito ul{padding-left:20px;margin:8px 0;}
+  .como-feito li{margin-bottom:5px;}
+
+  footer.rodape{max-width:1180px;margin:0 auto;padding:10px 20px 40px;font-size:12.5px;color:var(--ink2);}
+
+  .vazio{padding:30px;text-align:center;color:var(--ink2);font-size:14px;}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <h1>Raio-X dos reforços Grenal · 2016–2026</h1>
+    <p>Todas as chegadas de Grêmio e Inter desde 1º de janeiro de 2016 até o fechamento da janela de 2026 — filtre por nacionalidade, período, valor, diretor executivo e muito mais.</p>
+    <p class="byline">Projeto de Jeremias Wernek · <a href="https://youtube.com/jeremiaswernek" target="_blank" rel="noopener">YouTube</a> · <a href="https://instagram.com/jeremiaswernek" target="_blank" rel="noopener">Instagram</a></p>
+  </div>
+</header>
+
+<div class="layout">
+  <button id="filtrosBtn" type="button">Filtros ▾</button>
+
+  <aside id="filtrosPanel">
+    <h2>Filtros</h2>
+    <button class="filtro-clear" id="limparFiltros" type="button">Limpar filtros</button>
+
+    <fieldset class="filtro-simples">
+      <legend>Clube</legend>
+      <label class="check-row"><input type="checkbox" data-grupo="clubes" value="Grêmio" checked> Grêmio</label>
+      <label class="check-row"><input type="checkbox" data-grupo="clubes" value="Inter" checked> Inter</label>
+    </fieldset>
+
+    <fieldset class="filtro-simples">
+      <legend>Temporada</legend>
+      <div class="temporada-range">
+        <select id="temporadaDe"></select>
+        <span>até</span>
+        <select id="temporadaAte"></select>
+      </div>
+    </fieldset>
+
+    <details class="filtro-grupo" id="grupoDiretor">
+      <summary>Diretor executivo <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoDiretor"></div>
+    </details>
+
+    <fieldset class="filtro-simples">
+      <legend>Estrangeiro / brasileiro</legend>
+      <div class="seg" id="segEstrangeiro">
+        <button type="button" data-v="todos" class="ativo">Todos</button>
+        <button type="button" data-v="sim">Estrangeiros</button>
+        <button type="button" data-v="nao">Brasileiros</button>
+      </div>
+    </fieldset>
+
+    <details class="filtro-grupo" id="grupoNacionalidade">
+      <summary>Nacionalidade <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoNacionalidade"></div>
+    </details>
+
+    <details class="filtro-grupo" id="grupoLiga">
+      <summary>Liga de origem <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoLiga"></div>
+    </details>
+
+    <details class="filtro-grupo" id="grupoTipo">
+      <summary>Tipo de negociação <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoTipo"></div>
+    </details>
+
+    <details class="filtro-grupo" id="grupoPreco">
+      <summary>Preço noticiado <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoPreco"></div>
+    </details>
+
+    <details class="filtro-grupo" id="grupoJanela">
+      <summary>Janela <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoJanela"></div>
+    </details>
+
+    <details class="filtro-grupo" id="grupoSituacao">
+      <summary>Situação <span class="filtro-contagem"></span></summary>
+      <div class="filtro-corpo" id="corpoSituacao"></div>
+    </details>
+
+    <fieldset class="filtro-simples">
+      <legend>Campanhas</legend>
+      <div class="seg" id="segTitulo">
+        <button type="button" data-v="todos" class="ativo">Todos</button>
+        <button type="button" data-v="sim">Ganhou título</button>
+        <button type="button" data-v="nao">Não ganhou</button>
+      </div>
+    </fieldset>
+  </aside>
+
+  <main id="conteudo">
+    <div id="semDados" class="vazio" style="display:none;">Nenhum reforço encontrado com esses filtros.</div>
+
+    <div id="kpis" class="kpis"></div>
+    <div id="fraseDiretor" class="frase-diretor"></div>
+
+    <div class="cartao">
+      <div class="cartao-topo">
+        <h3>Reforços por temporada</h3>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <select id="metricaTemporada">
+            <option value="reforcos">Reforços</option>
+            <option value="estrangeiros">Estrangeiros</option>
+            <option value="investimento">Investimento (€ mi)</option>
+          </select>
+          <button class="baixar-btn" data-chart="temporada">⬇ Baixe a imagem</button>
+        </div>
+      </div>
+      <canvas class="grafico" id="chartTemporada" height="260"></canvas>
+    </div>
+
+    <div class="grid2">
+      <div class="cartao">
+        <div class="cartao-topo">
+          <h3>Por janela de contratação</h3>
+          <button class="baixar-btn" data-chart="janela">⬇ Baixe a imagem</button>
+        </div>
+        <canvas class="grafico" id="chartJanela" height="180"></canvas>
+      </div>
+      <div class="cartao">
+        <div class="cartao-topo">
+          <h3>Por tipo de negociação</h3>
+          <button class="baixar-btn" data-chart="tipo">⬇ Baixe a imagem</button>
+        </div>
+        <canvas class="grafico" id="chartTipo" height="220"></canvas>
+      </div>
+      <div class="cartao">
+        <div class="cartao-topo">
+          <h3>Liga de origem (top 12)</h3>
+          <button class="baixar-btn" data-chart="liga">⬇ Baixe a imagem</button>
+        </div>
+        <canvas class="grafico" id="chartLiga" height="320"></canvas>
+      </div>
+      <div class="cartao">
+        <div class="cartao-topo">
+          <h3>Nacionalidade (top 12)</h3>
+          <button class="baixar-btn" data-chart="nacionalidade">⬇ Baixe a imagem</button>
+        </div>
+        <canvas class="grafico" id="chartNacionalidade" height="320"></canvas>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h3>Reforços por diretor executivo</h3>
+      <div class="tabela-scroll">
+        <table id="tabelaDiretores">
+          <thead><tr>
+            <th data-k="clube">Clube</th>
+            <th data-k="diretor">Diretor</th>
+            <th data-k="periodo">Período</th>
+            <th class="num" data-k="reforcos">Reforços</th>
+            <th class="num" data-k="estrangeiros">Estrang.</th>
+            <th class="num" data-k="investimento">€ mi</th>
+            <th class="num" data-k="jogosPorReforco">Jogos/reforço</th>
+            <th class="num" data-k="ga">G+A</th>
+            <th class="num" data-k="campeoes">Campeões</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h3>Títulos do clube por temporada</h3>
+      <div class="tabela-scroll">
+        <table id="tabelaTitulos">
+          <thead><tr><th>Clube</th><th>Temporada</th><th>Títulos</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cartao">
+      <h3>Lista de jogadores</h3>
+      <div class="jogadores-controles">
+        <input type="search" id="buscaJogador" placeholder="Buscar jogador...">
+        <select id="ordemJogador">
+          <option value="chegada_desc">Chegada mais recente</option>
+          <option value="jogos_desc">Mais jogos</option>
+          <option value="ga_desc">Mais G+A</option>
+          <option value="valor_desc">Maior valor</option>
+          <option value="idade_asc">Mais jovens</option>
+        </select>
+      </div>
+      <div class="tabela-scroll">
+        <table id="tabelaJogadores">
+          <thead><tr>
+            <th>Clube</th><th>Jogador</th><th>Posição</th><th>Nacionalidade</th>
+            <th class="num">Idade</th><th>Chegada</th><th>Tipo</th><th>Situação</th>
+            <th class="num">€ mi</th><th class="num">Jogos</th><th class="num">G+A</th><th>Diretor</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p id="contagemJogadores" style="font-size:12.5px;color:var(--ink2);margin-top:8px;"></p>
+    </div>
+
+    <details class="como-feito">
+      <summary>Como os números foram montados</summary>
+      <div class="corpo">
+        <ul>
+          <li><strong>Transfermarkt</strong> é a base: chegadas, datas, clube de origem, valores, estatísticas jogo a jogo, lesões e títulos.</li>
+          <li><strong>SofaScore e WhoScored</strong>: passes-chave, nota média, jogos e minutos (amistosos excluídos).</li>
+          <li><strong>ogol</strong>: conferência de jogos, gols, data de nascimento e nacionalidade.</li>
+          <li><strong>Preço noticiado</strong>: valor de transferência registrado no Transfermarkt, em milhões de euros. Empréstimos e chegadas livres em geral não têm valor.</li>
+          <li><strong>Estrangeiro</strong>: nacionalidade principal diferente da brasileira.</li>
+          <li><strong>Passes-chave</strong> ficam em branco quando a fonte não tem o dado.</li>
+          <li><strong>Prêmios individuais</strong>: o Transfermarkt quase não registra. Lacuna conhecida.</li>
+          <li><strong>Homônimos</strong>: os dados de Éverton, Guilherme, Silva e Fabrício no ogol e de Fabrício no SofaScore eram de outros jogadores e foram descartados.</li>
+          <li><strong>Divergências</strong>: 26 linhas têm diferença entre Transfermarkt e ogol, quase todas em número de jogos. A contagem principal segue o Transfermarkt.</li>
+        </ul>
+        <p>Dados reunidos para análise jornalística. Cite "Raio-X dos reforços Grenal, Jeremias Wernek, com dados do Transfermarkt" ao reutilizar.</p>
+      </div>
+    </details>
+  </main>
+</div>
+
+<footer class="rodape">
+  Raio-X dos reforços Grenal · dados: Transfermarkt, SofaScore, WhoScored, ogol · <a href="https://youtube.com/jeremiaswernek" target="_blank" rel="noopener">@jeremiaswernek</a>
+</footer>
+
+<div class="tooltip-grafico" id="tooltip"></div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- formatação pt-BR ---------- */
+const fmtInt = n => Math.round(n).toLocaleString('pt-BR');
+const fmtDec = (n,d=1) => n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const fmtEuro = n => '€ ' + fmtDec(n,1) + ' mi';
+const fmtDataBR = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-'); return `${d}/${m}/${y}`; };
+
+/* ---------- CSV parser (RFC4180) ---------- */
+function parseCSV(text){
+  const rows=[]; let row=[], field='', q=false;
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){
+      if(c==='"'){ if(text[i+1]==='"'){field+='"';i++;} else q=false; }
+      else field+=c;
+    } else {
+      if(c==='"') q=true;
+      else if(c===','){ row.push(field); field=''; }
+      else if(c==='\n'){ row.push(field); rows.push(row); row=[]; field=''; }
+      else if(c==='\r'){}
+      else field+=c;
+    }
+  }
+  if(field.length||row.length){ row.push(field); rows.push(row); }
+  const header=rows.shift();
+  return rows.filter(r=>!(r.length===1&&r[0]==='')).map(r=>{
+    const o={}; header.forEach((h,i)=>o[h]=r[i]!==undefined?r[i]:''); return o;
+  });
+}
+
+async function loadCSV(path){
+  const res = await fetch(path);
+  if(!res.ok) throw new Error('Falha ao carregar '+path);
+  return parseCSV(await res.text());
+}
+
+/* ---------- estado global ---------- */
+let PLAYERS=[], DIRETORES=[], TITULOS=[];
+let ANO_MIN=2016, ANO_MAX=2026;
+
+const PRECO_BUCKETS=[
+  {k:'sem', label:'Sem valor'},
+  {k:'ate1', label:'Até €1 mi'},
+  {k:'1a3', label:'€1–3 mi'},
+  {k:'3a6', label:'€3–6 mi'},
+  {k:'mais6', label:'Mais de €6 mi'},
+];
+function precoBucket(v){
+  if(!v) return 'sem';
+  const n=parseFloat(v);
+  if(n<=1) return 'ate1';
+  if(n<=3) return '1a3';
+  if(n<=6) return '3a6';
+  return 'mais6';
+}
+
+const filtros = {
+  clubes: new Set(['Grêmio','Inter']),
+  deAno: ANO_MIN, ateAno: ANO_MAX,
+  diretores: new Set(),
+  nacionalidades: new Set(),
+  estrangeiro: 'todos',
+  ligas: new Set(),
+  tipos: new Set(),
+  precos: new Set(PRECO_BUCKETS.map(b=>b.k)),
+  janelas: new Set(),
+  situacoes: new Set(),
+  titulo: 'todos',
+};
+
+function matches(row, f){
+  if(!f.clubes.has(row.clube)) return false;
+  const ano = +row.ano;
+  if(ano < f.deAno || ano > f.ateAno) return false;
+  if(!f.diretores.has(row.diretor)) return false;
+  if(!f.nacionalidades.has(row.nacionalidade)) return false;
+  if(f.estrangeiro==='sim' && row.estrangeiro!=='sim') return false;
+  if(f.estrangeiro==='nao' && row.estrangeiro!=='não') return false;
+  if(!f.ligas.has(row.liga_origem)) return false;
+  if(!f.tipos.has(row.tipo)) return false;
+  if(!f.precos.has(precoBucket(row.valor_pago_eur_mi))) return false;
+  if(!f.janelas.has(row.janela)) return false;
+  if(!f.situacoes.has(row.situacao)) return false;
+  if(f.titulo==='sim' && !(+row.n_titulos>0)) return false;
+  if(f.titulo==='nao' && +row.n_titulos>0) return false;
+  return true;
+}
+
+/* ---------- canvas helpers ---------- */
+function setupCanvas(canvas, cssH){
+  const dpr = Math.max(1, window.devicePixelRatio||1);
+  const cssW = canvas.parentElement.clientWidth;
+  canvas.style.width = cssW+'px';
+  canvas.style.height = cssH+'px';
+  canvas.width = Math.round(cssW*dpr);
+  canvas.height = Math.round(cssH*dpr);
+  const ctx = canvas.getContext('2d');
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  return {ctx, w:cssW, h:cssH};
+}
+function niceCeil(v){
+  if(v<=0) return 1;
+  const mag = Math.pow(10, Math.floor(Math.log10(v)));
+  const steps=[1,2,2.5,5,10];
+  for(const s of steps){ if(v<=s*mag) return s*mag; }
+  return 10*mag;
+}
+function roundTopRectPath(ctx,x,y,w,h,r){
+  r = Math.max(0, Math.min(r, w/2, h));
+  ctx.beginPath();
+  ctx.moveTo(x, y+h);
+  ctx.lineTo(x, y+r);
+  ctx.arcTo(x,y,x+r,y,r);
+  ctx.lineTo(x+w-r,y);
+  ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h);
+  ctx.closePath();
+}
+function roundedRectPath(ctx,x,y,w,h,r){
+  r = Math.max(0, Math.min(r, w/2, h/2));
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.arcTo(x+w,y,x+w,y+h,r);
+  ctx.arcTo(x+w,y+h,x,y+h,r);
+  ctx.arcTo(x,y+h,x,y,r);
+  ctx.arcTo(x,y,x+w,y,r);
+  ctx.closePath();
+}
+function truncateText(ctx, text, maxW){
+  if(ctx.measureText(text).width<=maxW) return text;
+  let t=text;
+  while(t.length>1 && ctx.measureText(t+'…').width>maxW){ t=t.slice(0,-1); }
+  return t+'…';
+}
+function wrapText(ctx, text, x, y, maxW, lineH, maxLines=3){
+  const words = text.split(' ');
+  let line='', lines=[];
+  for(const w of words){
+    const test = line?line+' '+w:w;
+    if(ctx.measureText(test).width>maxW && line){ lines.push(line); line=w; }
+    else line=test;
+    if(lines.length>=maxLines-1){ line=test; }
+  }
+  lines.push(line);
+  lines = lines.slice(0,maxLines);
+  lines.forEach((l,i)=>ctx.fillText(l, x, y+i*lineH));
+  return y + lines.length*lineH;
+}
+
+/* ---------- gráfico: barras agrupadas por temporada ---------- */
+function drawGroupedBars(ctx, rect, categories, series, fmtValue){
+  const {x,y,width,height}=rect;
+  const fs = Math.max(0.72, width/700);
+  const legendH = 24*fs;
+  const topPad = legendH+8*fs;
+  const bottomPad = 30*fs;
+  const leftPad = 46*fs;
+  const plotX=x+leftPad, plotY=y+topPad;
+  const plotW=width-leftPad-10*fs, plotH=height-topPad-bottomPad;
+  const maxVal = Math.max(1, ...categories.flatMap(c=>series.map(s=>s.values.get(c)||0)));
+  const niceMax = niceCeil(maxVal);
+  const steps=4;
+  ctx.textAlign='right'; ctx.textBaseline='middle';
+  ctx.font=`${12*fs}px system-ui,sans-serif`; ctx.fillStyle='#666666'; ctx.strokeStyle='#e7e7e7'; ctx.lineWidth=1;
+  for(let i=0;i<=steps;i++){
+    const v=niceMax*i/steps;
+    const yy=plotY+plotH-(v/niceMax)*plotH;
+    ctx.beginPath(); ctx.moveTo(plotX,yy); ctx.lineTo(plotX+plotW,yy); ctx.stroke();
+    ctx.fillText(fmtValue(v,true), plotX-7*fs, yy);
+  }
+  const groupW = plotW/categories.length;
+  const gap = Math.max(2,3*fs);
+  const barW = (groupW-gap*(series.length+1))/series.length;
+  const rects=[];
+  categories.forEach((cat,ci)=>{
+    series.forEach((s,si)=>{
+      const v = s.values.get(cat)||0;
+      const h = (v/niceMax)*plotH;
+      const bx = plotX+ci*groupW+gap+si*(barW+gap);
+      const by = plotY+plotH-h;
+      ctx.fillStyle=s.color;
+      roundTopRectPath(ctx,bx,by,Math.max(barW,1),Math.max(h,0),3*fs);
+      ctx.fill();
+      rects.push({x:bx,y:by,w:Math.max(barW,1),h:Math.max(h,2),label:`${s.name} · ${cat}`,value:v,fmtValue});
+    });
+    ctx.fillStyle='#666666'; ctx.textAlign='center'; ctx.textBaseline='top';
+    ctx.font=`${11.5*fs}px system-ui,sans-serif`;
+    ctx.fillText(String(cat), plotX+ci*groupW+groupW/2, plotY+plotH+6*fs);
+  });
+  ctx.strokeStyle='#c2c2c2'; ctx.beginPath(); ctx.moveTo(plotX,plotY+plotH); ctx.lineTo(plotX+plotW,plotY+plotH); ctx.stroke();
+  let lx=x;
+  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+  series.forEach(s=>{
+    ctx.fillStyle=s.color; ctx.fillRect(lx,y+6*fs,11*fs,11*fs);
+    ctx.fillStyle='#191919'; ctx.fillText(s.name, lx+15*fs, y+11.5*fs);
+    lx += ctx.measureText(s.name).width + 15*fs + 18*fs;
+  });
+  return rects;
+}
+
+/* ---------- gráfico: barras horizontais empilhadas (brasil/estrangeiro) ---------- */
+function drawHorizontalStacked(ctx, rect, categories, fmtValue){
+  const {x,width}=rect;
+  const fs = Math.max(0.72, width/700);
+  const legendH = 24*fs;
+  const y = rect.y+legendH;
+  const height = rect.height-legendH;
+
+  ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+  let lx = x;
+  [['Brasileiros','#9c9c9c'],['Estrangeiros','#6a4ce2']].forEach(([label,color])=>{
+    ctx.fillStyle=color; ctx.fillRect(lx, rect.y+6*fs, 11*fs, 11*fs);
+    ctx.fillStyle='#191919'; ctx.fillText(label, lx+15*fs, rect.y+11.5*fs);
+    lx += ctx.measureText(label).width + 15*fs + 18*fs;
+  });
+
+  const n = categories.length;
+  const rowH = height/n;
+  const barH = Math.min(rowH*0.62, 22*fs);
+  ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+  let labelW = 0;
+  categories.forEach(c=>{ labelW = Math.max(labelW, ctx.measureText(c.label).width); });
+  labelW = Math.min(Math.max(labelW+8*fs, 70*fs), width*0.36);
+  const valueW = 46*fs;
+  const barAreaX = x+labelW;
+  const barAreaW = Math.max(10, width-labelW-valueW);
+  const maxTotal = Math.max(1, ...categories.map(c=>c.total));
+  const rects=[];
+  categories.forEach((c,i)=>{
+    const rowY = y+i*rowH;
+    const cy = rowY+(rowH-barH)/2;
+    ctx.fillStyle='#191919'; ctx.textAlign='right'; ctx.textBaseline='middle';
+    ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+    ctx.fillText(truncateText(ctx,c.label,labelW-8*fs), x+labelW-8*fs, cy+barH/2);
+    const brasil = c.total-c.estrangeiros;
+    const wBrasil = (brasil/maxTotal)*barAreaW;
+    const wEstr = (c.estrangeiros/maxTotal)*barAreaW;
+    const totalW = Math.max(wBrasil+wEstr, c.total>0?2:0);
+    if(totalW>0){
+      ctx.save();
+      roundedRectPath(ctx, barAreaX, cy, totalW, barH, 3*fs);
+      ctx.clip();
+      ctx.fillStyle='#9c9c9c'; ctx.fillRect(barAreaX, cy, wBrasil+1, barH);
+      ctx.fillStyle='#6a4ce2'; ctx.fillRect(barAreaX+wBrasil, cy, wEstr+1, barH);
+      ctx.restore();
+    }
+    ctx.fillStyle='#191919'; ctx.textAlign='left'; ctx.font=`${12.5*fs}px system-ui,sans-serif`;
+    ctx.fillText(fmtValue(c.total), barAreaX+totalW+6*fs, cy+barH/2);
+    rects.push({x:barAreaX,y:cy,w:Math.max(totalW,4),h:barH,label:c.label,total:c.total,estrangeiros:c.estrangeiros,brasil});
+  });
+  return rects;
+}
+
+/* ---------- tooltip ---------- */
+const tooltipEl = document.getElementById('tooltip');
+function attachTooltip(canvas, getRects, kind){
+  let rects=[];
+  canvas._setRects = r=>{rects=r;};
+  getRects(r=>rects=r);
+  canvas.addEventListener('mousemove', e=>{
+    const rc = canvas.getBoundingClientRect();
+    const mx = e.clientX-rc.left, my=e.clientY-rc.top;
+    const hit = rects.find(r=>mx>=r.x&&mx<=r.x+r.w&&my>=r.y&&my<=r.y+r.h);
+    if(hit){
+      let html;
+      if(kind==='stack'){
+        html = `<b>${hit.label}</b><br>Total: ${fmtInt(hit.total)}<br>Estrangeiros: ${fmtInt(hit.estrangeiros)}<br>Brasileiros: ${fmtInt(hit.brasil)}`;
+      } else {
+        html = `<b>${hit.label}</b><br>${hit.fmtValue(hit.value)}`;
+      }
+      tooltipEl.innerHTML = html;
+      tooltipEl.style.display='block';
+      tooltipEl.style.left = (e.clientX+14)+'px';
+      tooltipEl.style.top = (e.clientY+14)+'px';
+      canvas.style.cursor='pointer';
+    } else {
+      tooltipEl.style.display='none';
+      canvas.style.cursor='default';
+    }
+  });
+  canvas.addEventListener('mouseleave', ()=>{tooltipEl.style.display='none';});
+}
+
+/* ---------- registro de gráficos (para redesenhar e exportar) ---------- */
+const CHARTS = {}; // id -> {draw(rect,ctx)->rects, title, cssH}
+
+function registerChart(id, canvasEl, cssH, drawFn, kind){
+  CHARTS[id] = {canvasEl, cssH, drawFn, kind};
+  let currentRects=[];
+  attachTooltip(canvasEl, setRects=>{ CHARTS[id]._setRects = setRects; }, kind);
+  CHARTS[id].redraw = function(){
+    const {ctx,w,h} = setupCanvas(canvasEl, CHARTS[id].cssH);
+    ctx.clearRect(0,0,w,h);
+    const rects = drawFn(ctx, {x:4,y:4,width:w-8,height:h-8});
+    CHARTS[id]._setRects(rects||[]);
+  };
+}
+function redrawAllCharts(){ Object.values(CHARTS).forEach(c=>c.redraw()); }
+window.addEventListener('resize', debounce(redrawAllCharts, 150));
+function debounce(fn,ms){ let t; return (...a)=>{clearTimeout(t); t=setTimeout(()=>fn(...a),ms);}; }
+
+/* ---------- exportação de imagem 1080x1350 ---------- */
+function filtrosResumo(f){
+  const partes=[];
+  if(f.clubes.size===1) partes.push([...f.clubes][0]);
+  if(f.deAno!==ANO_MIN||f.ateAno!==ANO_MAX) partes.push(`${f.deAno}–${f.ateAno}`);
+  if(f.diretores.size>0 && f.diretores.size<allDiretorNames().length) partes.push('Diretor: '+[...f.diretores].join(', '));
+  if(f.estrangeiro!=='todos') partes.push(f.estrangeiro==='sim'?'Só estrangeiros':'Só brasileiros');
+  if(f.nacionalidades.size>0 && f.nacionalidades.size<allNacionalidades().length) partes.push([...f.nacionalidades].join(', '));
+  if(f.ligas.size>0 && f.ligas.size<allLigas().length) partes.push('Liga: '+[...f.ligas].join(', '));
+  if(f.tipos.size>0 && f.tipos.size<5) partes.push([...f.tipos].join(', '));
+  if(f.precos.size>0 && f.precos.size<PRECO_BUCKETS.length) partes.push(PRECO_BUCKETS.filter(b=>f.precos.has(b.k)).map(b=>b.label).join(', '));
+  if(f.janelas.size>0 && f.janelas.size<3) partes.push([...f.janelas].join(', '));
+  if(f.situacoes.size>0 && f.situacoes.size<3) partes.push([...f.situacoes].join(', '));
+  if(f.titulo!=='todos') partes.push(f.titulo==='sim'?'Campeões':'Sem título');
+  return partes.length? partes.join(' · ') : `Todos os reforços · ${ANO_MIN}–${ANO_MAX}`;
+}
+
+function exportarImagem(chartId, titulo){
+  const chart = CHARTS[chartId];
+  const canvas = document.createElement('canvas');
+  canvas.width=1080; canvas.height=1350;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle='#ffffff'; ctx.fillRect(0,0,1080,1350);
+
+  ctx.fillStyle='#191919'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.font='700 42px system-ui,sans-serif';
+  let yy = wrapText(ctx, 'Raio-X dos reforços Grenal', 56, 92, 968, 48, 2);
+
+  ctx.fillStyle='#257de0'; ctx.font='600 32px system-ui,sans-serif';
+  yy = wrapText(ctx, titulo, 56, yy+36, 968, 38, 2) + 14;
+
+  ctx.fillStyle='#666666'; ctx.font='400 23px system-ui,sans-serif';
+  yy = wrapText(ctx, filtrosResumo(filtros), 56, yy+22, 968, 29, 3) + 20;
+
+  const chartTop = Math.max(yy, 230);
+  const chartRect = {x:56, y:chartTop, width:968, height:1350-chartTop-80};
+  chart.drawFn(ctx, chartRect);
+
+  ctx.strokeStyle='#e7e7e7'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(56,1300); ctx.lineTo(1024,1300); ctx.stroke();
+  ctx.fillStyle='#666666'; ctx.font='500 22px system-ui,sans-serif'; ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+  ctx.fillText('Raio-X dos reforços Grenal · @jeremiaswernek · dados: Transfermarkt', 56, 1330);
+
+  canvas.toBlob(blob=>{
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `raio-x-grenal-${chartId}.png`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 4000);
+  }, 'image/png');
+}
+
+document.addEventListener('click', e=>{
+  const btn = e.target.closest('.baixar-btn');
+  if(!btn) return;
+  const id = btn.dataset.chart;
+  const titulos = {
+    temporada:'Reforços por temporada',
+    janela:'Por janela de contratação',
+    tipo:'Por tipo de negociação',
+    liga:'Liga de origem (top 12)',
+    nacionalidade:'Nacionalidade (top 12)',
+  };
+  exportarImagem(id, titulos[id]||id);
+});
+
+/* ---------- helpers de domínio ---------- */
+function allDiretorNames(){ return DIRETORES.map(d=>d.diretor); }
+function allNacionalidades(){ return [...new Set(PLAYERS.map(p=>p.nacionalidade))]; }
+function allLigas(){ return [...new Set(PLAYERS.map(p=>p.liga_origem))]; }
+
+/* ---------- construção dos filtros (UI) ---------- */
+function buildChecklist(container, items, groupKeyName, renderLabel){
+  container.innerHTML='';
+  items.forEach(item=>{
+    const label = document.createElement('label');
+    label.className='check-row';
+    const value = typeof item==='string'?item:item.value;
+    label.dataset.texto = (typeof item==='string'?item:item.text).toLowerCase();
+    label.innerHTML = `<input type="checkbox" data-grupo="${groupKeyName}" value="${value.replace(/"/g,'&quot;')}" checked> ${renderLabel(item)}`;
+    container.appendChild(label);
+  });
+}
+
+function buildSearchableGroup(detailsEl, bodyEl, items, groupKeyName, renderLabel, placeholder){
+  bodyEl.innerHTML='';
+  const search = document.createElement('input');
+  search.type='search'; search.className='filtro-busca'; search.placeholder=placeholder;
+  bodyEl.appendChild(search);
+  const list = document.createElement('div');
+  bodyEl.appendChild(list);
+  buildChecklist(list, items, groupKeyName, renderLabel);
+  search.addEventListener('input', ()=>{
+    const q = search.value.trim().toLowerCase();
+    list.querySelectorAll('.check-row').forEach(row=>{
+      row.classList.toggle('escondido', q && !row.dataset.texto.includes(q));
+    });
+  });
+}
+
+function buildDiretorGroup(){
+  const body = document.getElementById('corpoDiretor');
+  body.innerHTML='';
+  const search = document.createElement('input');
+  search.type='search'; search.className='filtro-busca'; search.placeholder='Buscar diretor...';
+  body.appendChild(search);
+  const list = document.createElement('div');
+  body.appendChild(list);
+  const porClube = {};
+  DIRETORES.forEach(d=>{ (porClube[d.clube]=porClube[d.clube]||[]).push(d); });
+  Object.keys(porClube).forEach(clube=>{
+    const h = document.createElement('div');
+    h.className='filtro-subgrupo'; h.textContent=clube;
+    list.appendChild(h);
+    porClube[clube].forEach(d=>{
+      const label = document.createElement('label');
+      label.className='check-row';
+      label.dataset.texto = d.diretor.toLowerCase();
+      label.innerHTML = `<input type="checkbox" data-grupo="diretores" value="${d.diretor.replace(/"/g,'&quot;')}" checked> ${d.diretor} <span class="periodo">(${d.periodo})</span>`;
+      list.appendChild(label);
+    });
+  });
+  search.addEventListener('input', ()=>{
+    const q = search.value.trim().toLowerCase();
+    list.querySelectorAll('.check-row').forEach(row=>{
+      row.classList.toggle('escondido', q && !row.dataset.texto.includes(q));
+    });
+  });
+}
+
+function initFiltrosUI(){
+  for(let a=ANO_MIN;a<=ANO_MAX;a++){
+    const o1=document.createElement('option'); o1.value=a; o1.textContent=a;
+    const o2=o1.cloneNode(true);
+    document.getElementById('temporadaDe').appendChild(o1);
+    document.getElementById('temporadaAte').appendChild(o2);
+  }
+  document.getElementById('temporadaDe').value = filtros.deAno;
+  document.getElementById('temporadaAte').value = filtros.ateAno;
+
+  buildDiretorGroup();
+  filtros.diretores = new Set(allDiretorNames());
+
+  const nacionalidades = allNacionalidades().sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  buildSearchableGroup(document.getElementById('grupoNacionalidade'), document.getElementById('corpoNacionalidade'), nacionalidades, 'nacionalidades', v=>v, 'Buscar nacionalidade...');
+  filtros.nacionalidades = new Set(nacionalidades);
+
+  const ligas = allLigas().sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  buildSearchableGroup(document.getElementById('grupoLiga'), document.getElementById('corpoLiga'), ligas, 'ligas', v=>v, 'Buscar liga...');
+  filtros.ligas = new Set(ligas);
+
+  const tipos = ['Compra','Empréstimo','Empréstimo pago','Livre','Não informado'];
+  buildChecklist(document.getElementById('corpoTipo'), tipos, 'tipos', v=>v);
+  filtros.tipos = new Set(tipos);
+
+  buildChecklist(document.getElementById('corpoPreco'), PRECO_BUCKETS.map(b=>({value:b.k,text:b.label})), 'precos', it=>it.text);
+  document.getElementById('corpoPreco').querySelectorAll('input').forEach((inp,i)=>{inp.value=PRECO_BUCKETS[i].k;});
+
+  const janelas = ['Início do ano (jan–abr)','Meio do ano (jun–set)','Fora de janela'];
+  buildChecklist(document.getElementById('corpoJanela'), janelas, 'janelas', v=>v);
+  filtros.janelas = new Set(janelas);
+
+  const situacoes = ['Reforço novo','Retorno','Efetivação'];
+  buildChecklist(document.getElementById('corpoSituacao'), situacoes, 'situacoes', v=>v);
+  filtros.situacoes = new Set(situacoes);
+
+  atualizarContagens();
+
+  document.querySelectorAll('input[type=checkbox][data-grupo]').forEach(inp=>{
+    inp.addEventListener('change', onCheckboxChange);
+  });
+  document.querySelectorAll('.seg').forEach(seg=>{
+    seg.addEventListener('click', e=>{
+      const btn = e.target.closest('button'); if(!btn) return;
+      seg.querySelectorAll('button').forEach(b=>b.classList.remove('ativo'));
+      btn.classList.add('ativo');
+      const key = seg.id==='segEstrangeiro'?'estrangeiro':'titulo';
+      filtros[key] = btn.dataset.v;
+      onFiltroMudou();
+    });
+  });
+  document.getElementById('temporadaDe').addEventListener('change', e=>{
+    filtros.deAno = +e.target.value;
+    if(filtros.deAno>filtros.ateAno){ filtros.ateAno=filtros.deAno; document.getElementById('temporadaAte').value=filtros.ateAno; }
+    onFiltroMudou();
+  });
+  document.getElementById('temporadaAte').addEventListener('change', e=>{
+    filtros.ateAno = +e.target.value;
+    if(filtros.ateAno<filtros.deAno){ filtros.deAno=filtros.ateAno; document.getElementById('temporadaDe').value=filtros.deAno; }
+    onFiltroMudou();
+  });
+
+  document.getElementById('limparFiltros').addEventListener('click', limparFiltros);
+  document.getElementById('filtrosBtn').addEventListener('click', ()=>{
+    document.getElementById('filtrosPanel').classList.toggle('aberto');
+  });
+  document.getElementById('metricaTemporada').addEventListener('change', render);
+  document.getElementById('ordemJogador').addEventListener('change', renderJogadores);
+  document.getElementById('buscaJogador').addEventListener('input', debounce(renderJogadores,120));
+
+  document.querySelectorAll('#tabelaDiretores th[data-k]').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      if(ordemDiretores.chave===th.dataset.k) ordemDiretores.asc=!ordemDiretores.asc;
+      else { ordemDiretores.chave=th.dataset.k; ordemDiretores.asc=false; }
+      renderDiretores();
+    });
+  });
+}
+
+const GRUPO_PARA_FILTRO = {clubes:'clubes', diretores:'diretores', nacionalidades:'nacionalidades', ligas:'ligas', tipos:'tipos', precos:'precos', janelas:'janelas', situacoes:'situacoes'};
+function onCheckboxChange(e){
+  const grupo = e.target.dataset.grupo;
+  const set = filtros[GRUPO_PARA_FILTRO[grupo]];
+  if(e.target.checked) set.add(e.target.value); else set.delete(e.target.value);
+  atualizarContagens();
+  onFiltroMudou();
+}
+
+function atualizarContagens(){
+  const mapas = [
+    ['grupoDiretor', filtros.diretores, allDiretorNames().length],
+    ['grupoNacionalidade', filtros.nacionalidades, allNacionalidades().length],
+    ['grupoLiga', filtros.ligas, allLigas().length],
+    ['grupoTipo', filtros.tipos, 5],
+    ['grupoPreco', filtros.precos, PRECO_BUCKETS.length],
+    ['grupoJanela', filtros.janelas, 3],
+    ['grupoSituacao', filtros.situacoes, 3],
+  ];
+  mapas.forEach(([id,set,total])=>{
+    const el = document.querySelector(`#${id} .filtro-contagem`);
+    el.textContent = set.size<total ? `(${set.size}/${total})` : '';
+  });
+}
+
+function limparFiltros(){
+  filtros.clubes = new Set(['Grêmio','Inter']);
+  filtros.deAno = ANO_MIN; filtros.ateAno = ANO_MAX;
+  filtros.diretores = new Set(allDiretorNames());
+  filtros.nacionalidades = new Set(allNacionalidades());
+  filtros.estrangeiro = 'todos';
+  filtros.ligas = new Set(allLigas());
+  filtros.tipos = new Set(['Compra','Empréstimo','Empréstimo pago','Livre','Não informado']);
+  filtros.precos = new Set(PRECO_BUCKETS.map(b=>b.k));
+  filtros.janelas = new Set(['Início do ano (jan–abr)','Meio do ano (jun–set)','Fora de janela']);
+  filtros.situacoes = new Set(['Reforço novo','Retorno','Efetivação']);
+  filtros.titulo = 'todos';
+  document.querySelectorAll('input[type=checkbox][data-grupo]').forEach(inp=>inp.checked=true);
+  document.getElementById('temporadaDe').value = ANO_MIN;
+  document.getElementById('temporadaAte').value = ANO_MAX;
+  document.querySelectorAll('.seg').forEach(seg=>{
+    seg.querySelectorAll('button').forEach(b=>b.classList.toggle('ativo', b.dataset.v==='todos'));
+  });
+  atualizarContagens();
+  onFiltroMudou();
+}
+
+function onFiltroMudou(){
+  atualizarURL();
+  render();
+}
+
+/* ---------- sincronização com a URL ---------- */
+function atualizarURL(){
+  const p = new URLSearchParams();
+  if(filtros.clubes.size<2) p.set('clube',[...filtros.clubes].join(','));
+  if(filtros.deAno!==ANO_MIN) p.set('de', filtros.deAno);
+  if(filtros.ateAno!==ANO_MAX) p.set('ate', filtros.ateAno);
+  if(filtros.diretores.size<allDiretorNames().length) p.set('diretor',[...filtros.diretores].join(','));
+  if(filtros.nacionalidades.size<allNacionalidades().length) p.set('nacionalidade',[...filtros.nacionalidades].join(','));
+  if(filtros.estrangeiro!=='todos') p.set('estrangeiro', filtros.estrangeiro);
+  if(filtros.ligas.size<allLigas().length) p.set('liga',[...filtros.ligas].join(','));
+  if(filtros.tipos.size<5) p.set('tipo',[...filtros.tipos].join(','));
+  if(filtros.precos.size<PRECO_BUCKETS.length) p.set('preco',[...filtros.precos].join(','));
+  if(filtros.janelas.size<3) p.set('janela',[...filtros.janelas].join(','));
+  if(filtros.situacoes.size<3) p.set('situacao',[...filtros.situacoes].join(','));
+  if(filtros.titulo!=='todos') p.set('titulo', filtros.titulo);
+  const qs = p.toString();
+  history.replaceState(null,'', qs? ('?'+qs) : location.pathname);
+}
+
+function aplicarURL(){
+  const p = new URLSearchParams(location.search);
+  const getList = k => { const v=p.get(k); return v? v.split(',').filter(Boolean) : null; };
+  if(p.has('clube')) filtros.clubes = new Set(getList('clube'));
+  if(p.has('de')) filtros.deAno = Math.max(ANO_MIN, Math.min(ANO_MAX, +p.get('de')));
+  if(p.has('ate')) filtros.ateAno = Math.max(ANO_MIN, Math.min(ANO_MAX, +p.get('ate')));
+  if(p.has('diretor')) filtros.diretores = new Set(getList('diretor'));
+  if(p.has('nacionalidade')) filtros.nacionalidades = new Set(getList('nacionalidade'));
+  if(p.has('estrangeiro')) filtros.estrangeiro = p.get('estrangeiro');
+  if(p.has('liga')) filtros.ligas = new Set(getList('liga'));
+  if(p.has('tipo')) filtros.tipos = new Set(getList('tipo'));
+  if(p.has('preco')) filtros.precos = new Set(getList('preco'));
+  if(p.has('janela')) filtros.janelas = new Set(getList('janela'));
+  if(p.has('situacao')) filtros.situacoes = new Set(getList('situacao'));
+  if(p.has('titulo')) filtros.titulo = p.get('titulo');
+
+  document.querySelectorAll('input[type=checkbox][data-grupo]').forEach(inp=>{
+    const set = filtros[GRUPO_PARA_FILTRO[inp.dataset.grupo]];
+    inp.checked = set.has(inp.value);
+  });
+  document.getElementById('temporadaDe').value = filtros.deAno;
+  document.getElementById('temporadaAte').value = filtros.ateAno;
+  document.querySelectorAll('.seg').forEach(seg=>{
+    const key = seg.id==='segEstrangeiro'?'estrangeiro':'titulo';
+    seg.querySelectorAll('button').forEach(b=>b.classList.toggle('ativo', b.dataset.v===filtros[key]));
+  });
+  atualizarContagens();
+}
+
+/* ---------- renderização ---------- */
+let ordemDiretores = {chave:'reforcos', asc:false};
+
+function filteredPlayers(){ return PLAYERS.filter(p=>matches(p,filtros)); }
+
+function render(){
+  const fp = filteredPlayers();
+  document.getElementById('semDados').style.display = fp.length? 'none':'block';
+  renderKPIs(fp);
+  renderFraseDiretor(fp);
+  renderChartTemporada(fp);
+  renderChartJanela(fp);
+  renderChartTipo(fp);
+  renderChartLiga(fp);
+  renderChartNacionalidade(fp);
+  renderDiretores();
+  renderTitulos();
+  renderJogadores();
+}
+
+function renderKPIs(fp){
+  const total = fp.length;
+  const estr = fp.filter(p=>p.estrangeiro==='sim').length;
+  const investimento = fp.reduce((s,p)=>s+(p.valor_pago_eur_mi?parseFloat(p.valor_pago_eur_mi):0),0);
+  const idadeMedia = total? fp.reduce((s,p)=>s+(+p.idade),0)/total : 0;
+  const jogosPorReforco = total? fp.reduce((s,p)=>s+(+p.jogos),0)/total : 0;
+  const ga = fp.reduce((s,p)=>s+(+p.ga),0);
+  const campeoes = fp.filter(p=>+p.n_titulos>0).length;
+  const pct = total? (estr/total*100):0;
+
+  const kpis = [
+    [fmtInt(total), 'Reforços', ''],
+    [fmtInt(estr), 'Estrangeiros', total?`${fmtDec(pct,0)}% do total`:''],
+    [fmtEuro(investimento), 'Investimento noticiado', ''],
+    [fmtDec(idadeMedia,1)+' anos', 'Idade média na chegada', ''],
+    [fmtDec(jogosPorReforco,1), 'Jogos por reforço', ''],
+    [fmtInt(ga), 'Gols + assistências', ''],
+    [fmtInt(campeoes), 'Reforços campeões', total?`${fmtDec(campeoes/total*100,0)}% do total`:''],
+  ];
+  document.getElementById('kpis').innerHTML = kpis.map(([v,l,extra])=>`
+    <div class="kpi"><div class="valor tabular">${v}</div><div class="rotulo">${l}</div>${extra?`<div class="extra">${extra}</div>`:''}</div>
+  `).join('');
+}
+
+function renderFraseDiretor(fp){
+  const el = document.getElementById('fraseDiretor');
+  if(!fp.length){ el.innerHTML = 'Nenhum reforço no recorte selecionado.'; return; }
+  const porDiretor = {};
+  fp.forEach(p=>{ porDiretor[p.diretor]=(porDiretor[p.diretor]||0)+1; });
+  let top=null, topN=0;
+  Object.entries(porDiretor).forEach(([d,n])=>{ if(n>topN){topN=n;top=d;} });
+  el.innerHTML = `No recorte selecionado, <strong>${top}</strong> foi quem mais trouxe reforços: <strong>${fmtInt(topN)}</strong> ${topN===1?'reforço':'reforços'}.`;
+}
+
+function renderChartTemporada(fp){
+  const metrica = document.getElementById('metricaTemporada').value;
+  const seasons = [];
+  for(let a=filtros.deAno;a<=filtros.ateAno;a++) seasons.push(a);
+  const clubesAtivos = ['Grêmio','Inter'].filter(c=>filtros.clubes.has(c));
+  const cores = {'Grêmio':'#257de0','Inter':'#ec4647'};
+  const series = clubesAtivos.map(c=>{
+    const values = new Map();
+    seasons.forEach(s=>{
+      const rows = fp.filter(p=>p.clube===c && +p.ano===s);
+      let v;
+      if(metrica==='reforcos') v = rows.length;
+      else if(metrica==='estrangeiros') v = rows.filter(r=>r.estrangeiro==='sim').length;
+      else v = rows.reduce((acc,r)=>acc+(r.valor_pago_eur_mi?parseFloat(r.valor_pago_eur_mi):0),0);
+      values.set(s,v);
+    });
+    return {name:c, color:cores[c], values};
+  });
+  const fmtValue = metrica==='investimento' ? ((v,axis)=>axis? (v>=1?fmtDec(v,0):fmtDec(v,1)) : fmtEuro(v)) : ((v)=>fmtInt(v));
+
+  const drawFn = (ctx,rect)=> seasons.length&&series.length ? drawGroupedBars(ctx, rect, seasons, series, fmtValue) : [];
+  const canvas = document.getElementById('chartTemporada');
+  if(!CHARTS.temporada) registerChart('temporada', canvas, 260, drawFn, 'bar');
+  else CHARTS.temporada.drawFn = drawFn;
+  CHARTS.temporada.redraw();
+}
+
+function agruparJanelaTipo(fp, campo, ordemFixa){
+  const grupos = {};
+  fp.forEach(p=>{
+    const k = p[campo];
+    grupos[k] = grupos[k] || {label:k, total:0, estrangeiros:0};
+    grupos[k].total++;
+    if(p.estrangeiro==='sim') grupos[k].estrangeiros++;
+  });
+  if(ordemFixa) return ordemFixa.map(k=>grupos[k]||{label:k,total:0,estrangeiros:0});
+  return Object.values(grupos).sort((a,b)=>b.total-a.total);
+}
+
+function agruparTop(fp, campo, limite){
+  const grupos = {};
+  fp.forEach(p=>{
+    const k = p[campo];
+    grupos[k] = grupos[k] || {label:k, total:0, estrangeiros:0};
+    grupos[k].total++;
+    if(p.estrangeiro==='sim') grupos[k].estrangeiros++;
+  });
+  return Object.values(grupos).sort((a,b)=>b.total-a.total).slice(0,limite);
+}
+
+function mountStackedChart(key, canvasId, cssH, data){
+  const drawFn = (ctx,rect)=> data.length? drawHorizontalStacked(ctx, rect, data, fmtInt) : [];
+  const canvas = document.getElementById(canvasId);
+  if(!CHARTS[key]) registerChart(key, canvas, cssH+26, drawFn, 'stack');
+  else { CHARTS[key].drawFn = drawFn; CHARTS[key].cssH = cssH+26; }
+  CHARTS[key].redraw();
+}
+
+function renderChartJanela(fp){
+  const data = agruparJanelaTipo(fp,'janela',['Início do ano (jan–abr)','Meio do ano (jun–set)','Fora de janela']);
+  mountStackedChart('janela','chartJanela',Math.max(120,data.length*46),data);
+}
+function renderChartTipo(fp){
+  const data = agruparJanelaTipo(fp,'tipo');
+  mountStackedChart('tipo','chartTipo',Math.max(140,data.length*40),data);
+}
+function renderChartLiga(fp){
+  const data = agruparTop(fp,'liga_origem',12);
+  mountStackedChart('liga','chartLiga',Math.max(200,data.length*26),data);
+}
+function renderChartNacionalidade(fp){
+  const data = agruparTop(fp,'nacionalidade',12);
+  mountStackedChart('nacionalidade','chartNacionalidade',Math.max(200,data.length*26),data);
+}
+
+function renderDiretores(){
+  const fp = filteredPlayers();
+  const clubesAtivos = new Set(filtros.clubes);
+  const linhas = DIRETORES.filter(d=>clubesAtivos.has(d.clube)).map(d=>{
+    const rows = fp.filter(p=>p.diretor===d.diretor);
+    if(!rows.length) return null;
+    const estrangeiros = rows.filter(r=>r.estrangeiro==='sim').length;
+    const investimento = rows.reduce((s,r)=>s+(r.valor_pago_eur_mi?parseFloat(r.valor_pago_eur_mi):0),0);
+    const jogos = rows.reduce((s,r)=>s+(+r.jogos),0);
+    const ga = rows.reduce((s,r)=>s+(+r.ga),0);
+    const campeoes = rows.filter(r=>+r.n_titulos>0).length;
+    return {
+      clube:d.clube, diretor:d.diretor, periodo:d.periodo,
+      reforcos: rows.length, estrangeiros, investimento,
+      jogosPorReforco: rows.length? jogos/rows.length : 0, ga, campeoes,
+    };
+  }).filter(Boolean);
+
+  linhas.sort((a,b)=>{
+    const k = ordemDiretores.chave;
+    let av=a[k], bv=b[k];
+    if(typeof av==='string'){ av=av.toLowerCase(); bv=bv.toLowerCase(); }
+    const cmp = av<bv?-1:av>bv?1:0;
+    return ordemDiretores.asc? cmp : -cmp;
+  });
+
+  document.querySelectorAll('#tabelaDiretores th[data-k]').forEach(th=>{
+    th.classList.toggle('ativo', th.dataset.k===ordemDiretores.chave);
+  });
+
+  document.querySelector('#tabelaDiretores tbody').innerHTML = linhas.map(l=>`
+    <tr>
+      <td><span class="tag-clube ${l.clube}">${l.clube}</span></td>
+      <td>${l.diretor}</td>
+      <td>${l.periodo}</td>
+      <td class="num tabular">${fmtInt(l.reforcos)}</td>
+      <td class="num tabular">${fmtInt(l.estrangeiros)}</td>
+      <td class="num tabular">${fmtDec(l.investimento,1)}</td>
+      <td class="num tabular">${fmtDec(l.jogosPorReforco,1)}</td>
+      <td class="num tabular">${fmtInt(l.ga)}</td>
+      <td class="num tabular">${fmtInt(l.campeoes)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--ink2);">Nenhum diretor no recorte.</td></tr>';
+}
+
+function renderTitulos(){
+  const linhas = TITULOS.filter(t=> filtros.clubes.has(t.clube) && +t.temporada>=filtros.deAno && +t.temporada<=filtros.ateAno);
+  document.querySelector('#tabelaTitulos tbody').innerHTML = linhas.map(t=>`
+    <tr><td><span class="tag-clube ${t.clube}">${t.clube}</span></td><td class="tabular">${t.temporada}</td><td>${t.titulos}</td></tr>
+  `).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--ink2);">Nenhum título no recorte.</td></tr>';
+}
+
+function renderJogadores(){
+  let fp = filteredPlayers();
+  const busca = document.getElementById('buscaJogador').value.trim().toLowerCase();
+  if(busca) fp = fp.filter(p=>p.jogador.toLowerCase().includes(busca));
+  const ordem = document.getElementById('ordemJogador').value;
+  const cmp = {
+    chegada_desc: (a,b)=> b.chegada.localeCompare(a.chegada),
+    jogos_desc: (a,b)=> (+b.jogos)-(+a.jogos),
+    ga_desc: (a,b)=> (+b.ga)-(+a.ga),
+    valor_desc: (a,b)=> (b.valor_pago_eur_mi?parseFloat(b.valor_pago_eur_mi):-1) - (a.valor_pago_eur_mi?parseFloat(a.valor_pago_eur_mi):-1),
+    idade_asc: (a,b)=> (+a.idade)-(+b.idade),
+  }[ordem];
+  fp = [...fp].sort(cmp);
+  document.querySelector('#tabelaJogadores tbody').innerHTML = fp.map(p=>`
+    <tr>
+      <td><span class="tag-clube ${p.clube}">${p.clube}</span></td>
+      <td>${p.jogador}</td>
+      <td>${p.posicao}</td>
+      <td>${p.nacionalidade}</td>
+      <td class="num tabular">${p.idade}</td>
+      <td class="tabular">${fmtDataBR(p.chegada)}</td>
+      <td>${p.tipo}</td>
+      <td>${p.situacao}</td>
+      <td class="num tabular">${p.valor_pago_eur_mi?fmtDec(parseFloat(p.valor_pago_eur_mi),2):'—'}</td>
+      <td class="num tabular">${p.jogos}</td>
+      <td class="num tabular">${p.ga}</td>
+      <td>${p.diretor}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="12" style="text-align:center;color:var(--ink2);">Nenhum jogador encontrado.</td></tr>';
+  document.getElementById('contagemJogadores').textContent = `${fmtInt(fp.length)} jogador(es) no recorte`;
+}
+
+/* ---------- inicialização ---------- */
+async function init(){
+  try{
+    const [painel, diretores, titulos] = await Promise.all([
+      loadCSV('painel/reforcos_painel.csv'),
+      loadCSV('painel/diretores.csv'),
+      loadCSV('painel/titulos_clube.csv'),
+    ]);
+    PLAYERS = painel;
+    DIRETORES = diretores;
+    TITULOS = titulos;
+    ANO_MIN = Math.min(...PLAYERS.map(p=>+p.ano));
+    ANO_MAX = Math.max(...PLAYERS.map(p=>+p.ano));
+    filtros.deAno = ANO_MIN; filtros.ateAno = ANO_MAX;
+
+    initFiltrosUI();
+    aplicarURL();
+    render();
+  } catch(err){
+    document.getElementById('conteudo').innerHTML = `<div class="vazio">Não foi possível carregar os dados (${err.message}). Se você abriu este arquivo diretamente (file://), rode um servidor local, por exemplo: <code>python3 -m http.server</code>.</div>`;
+    console.error(err);
+  }
+}
+init();
+
+})();
+</script>
+</body>
+</html>
