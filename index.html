@@ -186,6 +186,30 @@
   .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
   @media (max-width:760px){.grid2{grid-template-columns:1fr;}}
 
+  .abas{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 20px;min-width:0;}
+  .aba-btn{
+    font-family:"Inter",sans-serif;font-weight:700;font-size:13px;color:var(--ink2);
+    background:transparent;border:none;border-radius:999px;padding:8px 14px;cursor:pointer;
+  }
+  .aba-btn:hover{color:var(--ink);background:var(--card);}
+  .aba-btn.ativa{color:#fff;background:var(--ink);}
+  .aba-conteudo{display:none;}
+  .aba-conteudo.ativa{display:block;}
+
+  .grade-escudos{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:14px;}
+  .escudo-card{
+    background:var(--bg);border-radius:8px;padding:12px 8px;text-align:center;min-width:0;
+  }
+  .escudo-img{width:44px;height:44px;object-fit:contain;display:block;margin:0 auto 8px;}
+  .escudo-generico{
+    width:44px;height:44px;border-radius:999px;background:var(--card);color:var(--ink2);
+    display:flex;align-items:center;justify-content:center;margin:0 auto 8px;
+    font-family:"Archivo",sans-serif;font-weight:800;font-size:13px;
+  }
+  .escudo-nome{font-size:12px;color:var(--ink);font-weight:600;line-height:1.25;}
+  .escudo-contagem{font-family:"Archivo",sans-serif;font-weight:800;font-size:17px;color:var(--gold);margin-top:3px;}
+  .escudo-legenda{font-family:"Inter",sans-serif;font-size:12.5px;color:var(--ink2);margin-top:14px;}
+
   .tooltip-grafico{
     position:fixed;pointer-events:none;background:var(--ink);color:#fff;
     font-family:"Inter",sans-serif;
@@ -327,45 +351,119 @@
 
     <div id="kpis" class="kpis"></div>
 
-    <div class="cartao">
-      <div class="cartao-topo">
-        <div>
-          <h3 class="titulo-grafico" id="tituloTemporada"></h3>
-          <p class="legenda-grafico">Total de reforços por temporada, por clube. Troque a métrica no seletor.</p>
-        </div>
-        <div class="controles">
-          <select id="metricaTemporada">
-            <option value="reforcos">Reforços</option>
-            <option value="estrangeiros">Estrangeiros</option>
-            <option value="investimento">Investimento (€ mi)</option>
-          </select>
-          <button class="baixar-btn" data-chart="temporada">⬇ Baixe a imagem</button>
-        </div>
-      </div>
-      <canvas class="grafico" id="chartTemporada" height="260"></canvas>
-    </div>
+    <nav class="abas" id="abas">
+      <button class="aba-btn ativa" data-aba="geral" type="button">Visão geral</button>
+      <button class="aba-btn" data-aba="ano" type="button">Ano a ano</button>
+      <button class="aba-btn" data-aba="nacionalidade" type="button">Nacionalidade</button>
+      <button class="aba-btn" data-aba="liga" type="button">Liga de origem</button>
+      <button class="aba-btn" data-aba="diretor" type="button">Projeto esportivo</button>
+    </nav>
 
-    <div class="grid2">
+    <section class="aba-conteudo ativa" data-aba="geral">
       <div class="cartao">
         <div class="cartao-topo">
           <div>
-            <h3 class="titulo-grafico" id="tituloJanela"></h3>
-            <p class="legenda-grafico">Reforços por janela de contratação, com o total de brasileiros e estrangeiros em cada uma.</p>
+            <h3 class="titulo-grafico" id="tituloTemporada"></h3>
+            <p class="legenda-grafico">Total de reforços por temporada, por clube. Troque a métrica no seletor.</p>
           </div>
-          <button class="baixar-btn" data-chart="janela">⬇ Baixe a imagem</button>
+          <div class="controles">
+            <select id="metricaTemporada">
+              <option value="reforcos">Reforços</option>
+              <option value="estrangeiros">Estrangeiros</option>
+              <option value="investimento">Investimento (€ mi)</option>
+            </select>
+            <button class="baixar-btn" data-chart="temporada">⬇ Baixe a imagem</button>
+          </div>
         </div>
-        <canvas class="grafico" id="chartJanela" height="180"></canvas>
+        <canvas class="grafico" id="chartTemporada" height="260"></canvas>
       </div>
+
+      <div class="grid2">
+        <div class="cartao">
+          <div class="cartao-topo">
+            <div>
+              <h3 class="titulo-grafico" id="tituloJanela"></h3>
+              <p class="legenda-grafico">Reforços por janela de contratação, com o total de brasileiros e estrangeiros em cada uma.</p>
+            </div>
+            <button class="baixar-btn" data-chart="janela">⬇ Baixe a imagem</button>
+          </div>
+          <canvas class="grafico" id="chartJanela" height="180"></canvas>
+        </div>
+        <div class="cartao">
+          <div class="cartao-topo">
+            <div>
+              <h3 class="titulo-grafico" id="tituloTipo"></h3>
+              <p class="legenda-grafico">Reforços por tipo de negociação, com o total de brasileiros e estrangeiros em cada tipo.</p>
+            </div>
+            <button class="baixar-btn" data-chart="tipo">⬇ Baixe a imagem</button>
+          </div>
+          <canvas class="grafico" id="chartTipo" height="220"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="aba-conteudo" data-aba="ano">
+      <div class="cartao">
+        <h3 class="titulo-grafico" id="tituloAnoAno"></h3>
+        <p class="legenda-grafico" style="margin-bottom:12px;">Reforços, investimento e desempenho de cada temporada do recorte selecionado.</p>
+        <div class="tabela-scroll">
+          <table id="tabelaAnoAno">
+            <thead><tr>
+              <th data-k="temporada">Temporada</th>
+              <th class="num" data-k="reforcos">Reforços</th>
+              <th class="num" data-k="estrangeiros">Estrang.</th>
+              <th class="num" data-k="investimento">€ mi</th>
+              <th class="num" data-k="jogosPorReforco">Jogos/reforço</th>
+              <th class="num" data-k="ga">G+A</th>
+              <th class="num" data-k="campeoes">Campeões</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="cartao">
+        <h3 class="titulo-grafico">Títulos do clube por temporada</h3>
+        <p class="legenda-grafico" style="margin-bottom:12px;">Títulos conquistados por Grêmio e Inter em cada temporada do recorte.</p>
+        <div class="tabela-scroll">
+          <table id="tabelaTitulos">
+            <thead><tr><th>Clube</th><th>Temporada</th><th>Títulos</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="aba-conteudo" data-aba="nacionalidade">
       <div class="cartao">
         <div class="cartao-topo">
           <div>
-            <h3 class="titulo-grafico" id="tituloTipo"></h3>
-            <p class="legenda-grafico">Reforços por tipo de negociação, com o total de brasileiros e estrangeiros em cada tipo.</p>
+            <h3 class="titulo-grafico" id="tituloNacionalidade"></h3>
+            <p class="legenda-grafico">As 12 nacionalidades com mais reforços no recorte.</p>
           </div>
-          <button class="baixar-btn" data-chart="tipo">⬇ Baixe a imagem</button>
+          <button class="baixar-btn" data-chart="nacionalidade">⬇ Baixe a imagem</button>
         </div>
-        <canvas class="grafico" id="chartTipo" height="220"></canvas>
+        <canvas class="grafico" id="chartNacionalidade" height="320"></canvas>
       </div>
+      <div class="cartao">
+        <h3 class="titulo-grafico" id="tituloTabelaNacionalidade"></h3>
+        <p class="legenda-grafico" style="margin-bottom:12px;">Todas as nacionalidades do recorte, com idade média, jogos e G+A.</p>
+        <div class="tabela-scroll">
+          <table id="tabelaNacionalidade">
+            <thead><tr>
+              <th data-k="nacionalidade">Nacionalidade</th>
+              <th class="num" data-k="reforcos">Reforços</th>
+              <th class="num" data-k="idadeMedia">Idade média</th>
+              <th class="num" data-k="investimento">€ mi</th>
+              <th class="num" data-k="jogosPorReforco">Jogos/reforço</th>
+              <th class="num" data-k="ga">G+A</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="aba-conteudo" data-aba="liga">
       <div class="cartao">
         <div class="cartao-topo">
           <div>
@@ -377,48 +475,45 @@
         <canvas class="grafico" id="chartLiga" height="320"></canvas>
       </div>
       <div class="cartao">
+        <h3 class="titulo-grafico" id="tituloClubesOrigem"></h3>
+        <p class="legenda-grafico">Clubes brasileiros de onde mais saíram reforços para Grêmio e Inter no recorte selecionado.</p>
+        <div class="grade-escudos" id="gradeEscudos"></div>
+        <p class="escudo-legenda" id="legendaEscudos"></p>
+      </div>
+    </section>
+
+    <section class="aba-conteudo" data-aba="diretor">
+      <div class="cartao">
         <div class="cartao-topo">
           <div>
-            <h3 class="titulo-grafico" id="tituloNacionalidade"></h3>
-            <p class="legenda-grafico">As 12 nacionalidades com mais reforços no recorte.</p>
+            <h3 class="titulo-grafico" id="tituloDiretorChart"></h3>
+            <p class="legenda-grafico">Reforços fechados por cada diretor executivo no recorte selecionado.</p>
           </div>
-          <button class="baixar-btn" data-chart="nacionalidade">⬇ Baixe a imagem</button>
+          <button class="baixar-btn" data-chart="diretor">⬇ Baixe a imagem</button>
         </div>
-        <canvas class="grafico" id="chartNacionalidade" height="320"></canvas>
+        <canvas class="grafico" id="chartDiretor" height="320"></canvas>
       </div>
-    </div>
-
-    <div class="cartao">
-      <h3 class="titulo-grafico">Reforços por diretor executivo</h3>
-      <p class="legenda-grafico" style="margin-bottom:12px;">Reforços agrupados por diretor executivo, considerando o recorte selecionado.</p>
-      <div class="tabela-scroll">
-        <table id="tabelaDiretores">
-          <thead><tr>
-            <th data-k="clube">Clube</th>
-            <th data-k="diretor">Diretor</th>
-            <th data-k="periodo">Período</th>
-            <th class="num" data-k="reforcos">Reforços</th>
-            <th class="num" data-k="estrangeiros">Estrang.</th>
-            <th class="num" data-k="investimento">€ mi</th>
-            <th class="num" data-k="jogosPorReforco">Jogos/reforço</th>
-            <th class="num" data-k="ga">G+A</th>
-            <th class="num" data-k="campeoes">Campeões</th>
-          </tr></thead>
-          <tbody></tbody>
-        </table>
+      <div class="cartao">
+        <h3 class="titulo-grafico">Reforços por diretor executivo</h3>
+        <p class="legenda-grafico" style="margin-bottom:12px;">Reforços agrupados por diretor executivo, considerando o recorte selecionado.</p>
+        <div class="tabela-scroll">
+          <table id="tabelaDiretores">
+            <thead><tr>
+              <th data-k="clube">Clube</th>
+              <th data-k="diretor">Diretor</th>
+              <th data-k="periodo">Período</th>
+              <th class="num" data-k="reforcos">Reforços</th>
+              <th class="num" data-k="estrangeiros">Estrang.</th>
+              <th class="num" data-k="investimento">€ mi</th>
+              <th class="num" data-k="jogosPorReforco">Jogos/reforço</th>
+              <th class="num" data-k="ga">G+A</th>
+              <th class="num" data-k="campeoes">Campeões</th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
       </div>
-    </div>
-
-    <div class="cartao">
-      <h3 class="titulo-grafico">Títulos do clube por temporada</h3>
-      <p class="legenda-grafico" style="margin-bottom:12px;">Títulos conquistados por Grêmio e Inter em cada temporada do recorte.</p>
-      <div class="tabela-scroll">
-        <table id="tabelaTitulos">
-          <thead><tr><th>Clube</th><th>Temporada</th><th>Títulos</th></tr></thead>
-          <tbody></tbody>
-        </table>
-      </div>
-    </div>
+    </section>
 
     <div class="cartao">
       <h3 class="titulo-grafico">Lista de jogadores</h3>
@@ -459,6 +554,7 @@
           <li><strong>Prêmios individuais</strong>: o Transfermarkt quase não registra. Lacuna conhecida.</li>
           <li><strong>Homônimos</strong>: os dados de Éverton, Guilherme, Silva e Fabrício no ogol e de Fabrício no SofaScore eram de outros jogadores e foram descartados.</li>
           <li><strong>Divergências</strong>: 26 linhas têm diferença entre Transfermarkt e ogol, quase todas em número de jogos. A contagem principal segue o Transfermarkt.</li>
+          <li><strong>Clube de origem</strong>: na aba "Liga de origem", os escudos mostrados são dos clubes brasileiros de Série A e Série B na temporada atual. Clubes de origem sem escudo disponível aparecem só com o nome.</li>
         </ul>
         <p>Dados reunidos para análise jornalística. Cite "Raio-X dos reforços Grenal, Jeremias Wernek, com dados do Transfermarkt" ao reutilizar.</p>
       </div>
@@ -485,6 +581,22 @@ const fmtDataBR = iso => { if(!iso) return ''; const [y,m,d]=iso.split('-'); ret
 /* ---------- identidade visual ---------- */
 const COR_CLUBE = {'Grêmio':'#0D80BF','Inter':'#D7141A'};
 const COR = {gold:'#C9A227', green:'#2E8B57', ink:'#1E1E1E', ink2:'#6B6B6B'};
+
+/* ---------- escudos dos clubes de origem (Série A e B) ---------- */
+const ESCUDO_POR_CLUBE = {
+  'Athletico-PR':'atlparanaense', 'Atlético-PR':'atlparanaense',
+  'Atlético-MG':'atlmineiro', 'Atlético-GO':'atlgoianiense',
+  'Avaí':'avai', 'Bahia':'bahia', 'Botafogo':'botafogo', 'Bragantino':'rbbragantino',
+  'CRB':'crb', 'Ceará':'ceara', 'Corinthians':'corinthians', 'Coritiba':'coritiba',
+  'Cruzeiro':'cruzeiro', 'Cuiabá':'cuiaba', 'Flamengo':'flamengo', 'Fluminense':'fluminense',
+  'Fortaleza':'fortaleza', 'Goiás':'goias', 'Juventude':'juventude', 'Mirassol':'mirassol',
+  'Palmeiras':'palmeiras', 'Ponte Preta':'ponte_preta', 'Santos':'santos', 'São Paulo':'saopaulo',
+  'Sport':'sportrecife', 'Vasco da Gama':'vasco', 'Vila Nova':'vila_nova', 'Vitória':'vitoria',
+  'Athletic':'athletic_club', 'América-MG':'america_mineiro', 'Chapecoense':'chapecoense',
+  'Criciúma':'criciuma', 'Londrina':'londrina', 'Náutico':'nautico', 'Novorizontino':'novorizontino',
+  'Operário':'operario', 'São Bernardo':'sao_bernardo', 'Grêmio':'gremio', 'Internacional':'internacional',
+};
+function escudoUrl(clube){ const slug = ESCUDO_POR_CLUBE[clube]; return slug? `escudos/${slug}.png` : null; }
 
 function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function fragmentsToHTML(fragments){
@@ -773,6 +885,42 @@ function drawHorizontalStacked(ctx, rect, categories, fmtValue){
   return rects;
 }
 
+/* ---------- gráfico: barras horizontais de série única (cor por linha) ---------- */
+function drawHorizontalBars(ctx, rect, categories, fmtValue){
+  const {x,y,width,height}=rect;
+  const fs = Math.max(0.72, width/700);
+  const n = categories.length;
+  const rowH = height/n;
+  const barH = Math.min(rowH*0.62, 22*fs);
+  ctx.font=`${12.5*fs}px "Inter",sans-serif`;
+  let labelW = 0;
+  categories.forEach(c=>{ labelW = Math.max(labelW, ctx.measureText(c.label).width); });
+  labelW = Math.min(Math.max(labelW+8*fs, 70*fs), width*0.4);
+  const valueW = 46*fs;
+  const barAreaX = x+labelW;
+  const barAreaW = Math.max(10, width-labelW-valueW);
+  const maxVal = Math.max(1, ...categories.map(c=>c.value));
+  const rects=[];
+  categories.forEach((c,i)=>{
+    const rowY = y+i*rowH;
+    const cy = rowY+(rowH-barH)/2;
+    ctx.fillStyle=COR.ink; ctx.textAlign='right'; ctx.textBaseline='middle';
+    ctx.font=`${12.5*fs}px "Inter",sans-serif`;
+    ctx.fillText(truncateText(ctx,c.label,labelW-8*fs), x+labelW-8*fs, cy+barH/2);
+    const w = (c.value/maxVal)*barAreaW;
+    const totalW = Math.max(w, c.value>0?2:0);
+    if(totalW>0){
+      ctx.fillStyle=c.color||COR.gold;
+      roundedRectPath(ctx, barAreaX, cy, totalW, barH, 3*fs);
+      ctx.fill();
+    }
+    ctx.fillStyle=COR.ink; ctx.textAlign='left'; ctx.font=`${12.5*fs}px "Inter",sans-serif`;
+    ctx.fillText(fmtValue(c.value), barAreaX+totalW+6*fs, cy+barH/2);
+    rects.push({x:barAreaX,y:cy,w:Math.max(totalW,4),h:barH,label:c.label,value:c.value,fmtValue});
+  });
+  return rects;
+}
+
 /* ---------- tooltip ---------- */
 const tooltipEl = document.getElementById('tooltip');
 function attachTooltip(canvas, getRects, kind){
@@ -1019,6 +1167,41 @@ function initFiltrosUI(){
       renderDiretores();
     });
   });
+  document.querySelectorAll('#tabelaAnoAno th[data-k]').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      if(ordemAnoAno.chave===th.dataset.k) ordemAnoAno.asc=!ordemAnoAno.asc;
+      else { ordemAnoAno.chave=th.dataset.k; ordemAnoAno.asc=false; }
+      renderAnoAno(filteredPlayers());
+    });
+  });
+  document.querySelectorAll('#tabelaNacionalidade th[data-k]').forEach(th=>{
+    th.addEventListener('click', ()=>{
+      if(ordemNacTabela.chave===th.dataset.k) ordemNacTabela.asc=!ordemNacTabela.asc;
+      else { ordemNacTabela.chave=th.dataset.k; ordemNacTabela.asc=false; }
+      renderNacionalidadeTabela(filteredPlayers());
+    });
+  });
+
+  initAbas();
+}
+
+/* ---------- abas ---------- */
+function initAbas(){
+  document.querySelectorAll('.aba-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      ativarAba(btn.dataset.aba);
+      atualizarURL();
+    });
+  });
+}
+function ativarAba(aba){
+  document.querySelectorAll('.aba-btn').forEach(b=>b.classList.toggle('ativa', b.dataset.aba===aba));
+  document.querySelectorAll('.aba-conteudo').forEach(s=>s.classList.toggle('ativa', s.dataset.aba===aba));
+  redrawAllCharts();
+}
+function abaAtual(){
+  const ativo = document.querySelector('.aba-btn.ativa');
+  return ativo? ativo.dataset.aba : 'geral';
 }
 
 const GRUPO_PARA_FILTRO = {clubes:'clubes', diretores:'diretores', nacionalidades:'nacionalidades', ligas:'ligas', tipos:'tipos', precos:'precos', janelas:'janelas', situacoes:'situacoes'};
@@ -1088,6 +1271,7 @@ function atualizarURL(){
   if(filtros.janelas.size<3) p.set('janela',[...filtros.janelas].join(','));
   if(filtros.situacoes.size<3) p.set('situacao',[...filtros.situacoes].join(','));
   if(filtros.titulo!=='todos') p.set('titulo', filtros.titulo);
+  if(abaAtual()!=='geral') p.set('aba', abaAtual());
   const qs = p.toString();
   history.replaceState(null,'', qs? ('?'+qs) : location.pathname);
 }
@@ -1095,6 +1279,7 @@ function atualizarURL(){
 function aplicarURL(){
   const p = new URLSearchParams(location.search);
   const getList = k => { const v=p.get(k); return v? v.split(',').filter(Boolean) : null; };
+  if(p.has('aba') && document.querySelector(`.aba-btn[data-aba="${p.get('aba')}"]`)) ativarAba(p.get('aba'));
   if(p.has('clube')) filtros.clubes = new Set(getList('clube'));
   if(p.has('de')) filtros.deAno = Math.max(ANO_MIN, Math.min(ANO_MAX, +p.get('de')));
   if(p.has('ate')) filtros.ateAno = Math.max(ANO_MIN, Math.min(ANO_MAX, +p.get('ate')));
@@ -1136,8 +1321,12 @@ function render(){
   renderChartTipo(fp);
   renderChartLiga(fp);
   renderChartNacionalidade(fp);
+  renderChartDiretor(fp);
   renderDiretores();
   renderTitulos();
+  renderAnoAno(fp);
+  renderNacionalidadeTabela(fp);
+  renderClubesOrigem(fp);
   renderJogadores();
 }
 
@@ -1374,6 +1563,169 @@ function renderChartNacionalidade(fp){
   mountStackedChart('nacionalidade','chartNacionalidade',Math.max(200,data.length*26),data);
   CHARTS.nacionalidade.fragments = fraseNacionalidade(fp);
   document.getElementById('tituloNacionalidade').innerHTML = fragmentsToHTML(CHARTS.nacionalidade.fragments);
+}
+
+/* ---------- aba: Projeto esportivo (diretor executivo) ---------- */
+function agruparDiretorChart(fp){
+  const grupos = {};
+  fp.forEach(p=>{
+    grupos[p.diretor] = grupos[p.diretor] || {label:p.diretor, value:0, color:COR_CLUBE[p.clube]};
+    grupos[p.diretor].value++;
+  });
+  return Object.values(grupos).sort((a,b)=>b.value-a.value).slice(0,18);
+}
+function fraseDiretorChart(fp){
+  if(!fp.length) return [{text:'Sem reforços suficientes para apontar o diretor mais ativo'}];
+  const porDiretor={};
+  fp.forEach(p=>porDiretor[p.diretor]=(porDiretor[p.diretor]||0)+1);
+  let top=null, topN=-1;
+  Object.entries(porDiretor).forEach(([k,v])=>{ if(v>topN){topN=v;top=k;} });
+  const pct = Math.round(topN/fp.length*100);
+  return [{text:top, color:COR.gold},{text:' é quem mais fechou reforços no recorte '},{text:`(${pct}% do total)`}];
+}
+function renderChartDiretor(fp){
+  const data = agruparDiretorChart(fp);
+  const drawFn = (ctx,rect)=> data.length? drawHorizontalBars(ctx, rect, data, fmtInt) : [];
+  const canvas = document.getElementById('chartDiretor');
+  const cssH = Math.max(200, data.length*28);
+  if(!CHARTS.diretor) registerChart('diretor', canvas, cssH, drawFn, 'bar');
+  else { CHARTS.diretor.drawFn = drawFn; CHARTS.diretor.cssH = cssH; }
+  CHARTS.diretor.fragments = fraseDiretorChart(fp);
+  document.getElementById('tituloDiretorChart').innerHTML = fragmentsToHTML(CHARTS.diretor.fragments);
+  CHARTS.diretor.redraw();
+}
+
+/* ---------- aba: Ano a ano ---------- */
+let ordemAnoAno = {chave:'temporada', asc:true};
+function agruparAnoAno(fp){
+  const porAno = {};
+  fp.forEach(p=>{
+    const k = +p.ano;
+    porAno[k] = porAno[k] || {temporada:k, reforcos:0, estrangeiros:0, investimento:0, jogos:0, ga:0, campeoes:0};
+    const g = porAno[k];
+    g.reforcos++;
+    if(p.estrangeiro==='sim') g.estrangeiros++;
+    g.investimento += p.valor_pago_eur_mi? parseFloat(p.valor_pago_eur_mi):0;
+    g.jogos += +p.jogos;
+    g.ga += +p.ga;
+    if(+p.n_titulos>0) g.campeoes++;
+  });
+  return Object.values(porAno).map(g=>({...g, jogosPorReforco: g.reforcos? g.jogos/g.reforcos : 0}));
+}
+function fraseAnoAno(dados){
+  if(!dados.length) return [{text:'Sem temporadas suficientes para apontar a mais forte'}];
+  let top=dados[0];
+  dados.forEach(d=>{ if(d.reforcos>top.reforcos) top=d; });
+  return [{text:String(top.temporada), color:COR.gold},{text:' foi a temporada com mais reforços no recorte '},{text:`(${fmtInt(top.reforcos)})`}];
+}
+function renderAnoAno(fp){
+  const dados = agruparAnoAno(fp);
+  dados.sort((a,b)=>{
+    const k=ordemAnoAno.chave; const av=a[k], bv=b[k];
+    const cmp = av<bv?-1:av>bv?1:0;
+    return ordemAnoAno.asc? cmp : -cmp;
+  });
+  document.querySelectorAll('#tabelaAnoAno th[data-k]').forEach(th=>{
+    th.classList.toggle('ativo', th.dataset.k===ordemAnoAno.chave);
+  });
+  document.querySelector('#tabelaAnoAno tbody').innerHTML = dados.map(d=>`
+    <tr>
+      <td class="tabular">${d.temporada}</td>
+      <td class="num tabular">${fmtInt(d.reforcos)}</td>
+      <td class="num tabular">${fmtInt(d.estrangeiros)}</td>
+      <td class="num tabular">${fmtDec(d.investimento,1)}</td>
+      <td class="num tabular">${fmtDec(d.jogosPorReforco,1)}</td>
+      <td class="num tabular">${fmtInt(d.ga)}</td>
+      <td class="num tabular">${fmtInt(d.campeoes)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--ink2);">Nenhuma temporada no recorte.</td></tr>';
+  document.getElementById('tituloAnoAno').innerHTML = fragmentsToHTML(fraseAnoAno(dados));
+}
+
+/* ---------- aba: Nacionalidade (tabela detalhada) ---------- */
+let ordemNacTabela = {chave:'reforcos', asc:false};
+function agruparNacionalidadeDetalhe(fp){
+  const porNac = {};
+  fp.forEach(p=>{
+    const k = p.nacionalidade;
+    porNac[k] = porNac[k] || {nacionalidade:k, reforcos:0, idadeSoma:0, investimento:0, jogos:0, ga:0};
+    const g = porNac[k];
+    g.reforcos++;
+    g.idadeSoma += +p.idade;
+    g.investimento += p.valor_pago_eur_mi? parseFloat(p.valor_pago_eur_mi):0;
+    g.jogos += +p.jogos;
+    g.ga += +p.ga;
+  });
+  return Object.values(porNac).map(g=>({
+    ...g,
+    idadeMedia: g.reforcos? g.idadeSoma/g.reforcos : 0,
+    jogosPorReforco: g.reforcos? g.jogos/g.reforcos : 0,
+  }));
+}
+function fraseNacTabela(dados){
+  if(!dados.length) return [{text:'Sem nacionalidades suficientes para detalhar'}];
+  const total = dados.reduce((s,d)=>s+d.reforcos,0);
+  const brasil = dados.find(d=>d.nacionalidade==='Brasil');
+  const partes = [{text:String(dados.length), color:COR.gold},{text:' nacionalidades diferentes no recorte'}];
+  if(brasil && total){
+    const pct = Math.round(brasil.reforcos/total*100);
+    partes.push({text:', '},{text:`${pct}%`, color:COR.gold},{text:' dos reforços são do Brasil'});
+  }
+  return partes;
+}
+function renderNacionalidadeTabela(fp){
+  const dados = agruparNacionalidadeDetalhe(fp);
+  dados.sort((a,b)=>{
+    const k=ordemNacTabela.chave; let av=a[k], bv=b[k];
+    if(typeof av==='string'){ av=av.toLowerCase(); bv=bv.toLowerCase(); }
+    const cmp = av<bv?-1:av>bv?1:0;
+    return ordemNacTabela.asc? cmp : -cmp;
+  });
+  document.querySelectorAll('#tabelaNacionalidade th[data-k]').forEach(th=>{
+    th.classList.toggle('ativo', th.dataset.k===ordemNacTabela.chave);
+  });
+  document.querySelector('#tabelaNacionalidade tbody').innerHTML = dados.map(d=>`
+    <tr>
+      <td>${d.nacionalidade}</td>
+      <td class="num tabular">${fmtInt(d.reforcos)}</td>
+      <td class="num tabular">${fmtDec(d.idadeMedia,1)}</td>
+      <td class="num tabular">${fmtDec(d.investimento,1)}</td>
+      <td class="num tabular">${fmtDec(d.jogosPorReforco,1)}</td>
+      <td class="num tabular">${fmtInt(d.ga)}</td>
+    </tr>
+  `).join('') || '<tr><td colspan="6" style="text-align:center;color:var(--ink2);">Nenhuma nacionalidade no recorte.</td></tr>';
+  document.getElementById('tituloTabelaNacionalidade').innerHTML = fragmentsToHTML(fraseNacTabela(dados));
+}
+
+/* ---------- aba: Liga de origem (grade de escudos) ---------- */
+function iniciais(nome){
+  return nome.split(/\s+/).filter(Boolean).map(w=>w[0]).join('').slice(0,3).toUpperCase();
+}
+function fraseClubesOrigem(dados){
+  if(!dados.length) return [{text:'Sem clubes de origem suficientes para apontar o mais comum'}];
+  const top = dados[0];
+  return [{text:top.label, color:COR.gold},{text:' é o clube de onde mais saíram reforços no recorte '},{text:`(${fmtInt(top.total)})`}];
+}
+function renderClubesOrigem(fp){
+  const dados = agruparTop(fp,'clube_origem',16);
+  const grade = document.getElementById('gradeEscudos');
+  if(!dados.length){
+    grade.innerHTML = '<p style="color:var(--ink2);font-size:13px;">Nenhum clube de origem no recorte.</p>';
+    document.getElementById('legendaEscudos').textContent='';
+    document.getElementById('tituloClubesOrigem').textContent='Clubes de origem';
+    return;
+  }
+  grade.innerHTML = dados.map(d=>{
+    const url = escudoUrl(d.label);
+    const imagem = url
+      ? `<img class="escudo-img" src="${url}" alt="${escapeHtml(d.label)}" loading="lazy">`
+      : `<div class="escudo-generico">${escapeHtml(iniciais(d.label))}</div>`;
+    return `<div class="escudo-card">${imagem}<div class="escudo-nome">${escapeHtml(d.label)}</div><div class="escudo-contagem tabular">${fmtInt(d.total)}</div></div>`;
+  }).join('');
+  const comEscudo = dados.filter(d=>ESCUDO_POR_CLUBE[d.label]).length;
+  document.getElementById('legendaEscudos').textContent =
+    `${dados.length} clubes de origem mais frequentes no recorte · ${comEscudo} com escudo oficial disponível (Série A e B atuais).`;
+  document.getElementById('tituloClubesOrigem').innerHTML = fragmentsToHTML(fraseClubesOrigem(dados));
 }
 
 function renderDiretores(){
